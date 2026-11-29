@@ -1799,11 +1799,23 @@
       let cdInterval = null;
       let cdPaused = false;
       let cdActive = false;
+      // A single shared AudioContext, created/unlocked once on a real user gesture and reused
+      // for every beep. Creating a brand-new AudioContext per beep (the previous approach) leaks
+      // contexts and gets silently throttled by Chrome after a while, which is why beeps would
+      // stop being audible during longer sessions.
+      let sharedAudioCtx = null;
+      function getAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        return sharedAudioCtx;
+      }
+
       function playBeep(kind) {
         try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          const ctx = new Ctx();
+          const ctx = getAudioCtx();
+          if (!ctx) return;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
@@ -1949,6 +1961,11 @@
 
       // ---------- 7. UNIFIED CLICK & FORM EVENT DELEGATION ----------
       document.addEventListener('click', function (e) {
+        // Unlock/resume the shared AudioContext on every real click. Browsers only allow audio
+        // to start playing as a result of a genuine user gesture, so this makes sure the context
+        // is "warmed up" well before a later timer tick tries to beep on its own.
+        getAudioCtx();
+
         // Profile switcher
         const profBtn = e.target.closest('[data-profile]');
         if (profBtn) {
