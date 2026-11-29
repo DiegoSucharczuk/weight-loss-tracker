@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>התוכנית הזוגית שלנו 53+ | כושר ותזונה</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Heebo & Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #0f766e;
+      --accent-2: #0284c7;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --header-from: #0f766e;
+      --header-to: #0369a1;
+    }
+    body.theme-shiri {
+      --accent: #7e22ce;
+      --accent-2: #db2777;
+      --accent-dark: #6b21a8;
+      --accent-soft: #faf5ff;
+      --accent-border: #e9d5ff;
+      --header-from: #7e22ce;
+      --header-to: #be185d;
+    }
+    body {
+      font-family: 'Heebo', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .dynamic-header {
+      background: linear-gradient(135deg, var(--header-from), var(--header-to));
+      transition: background 0.3s ease;
+    }
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-dark);
+    }
+    .text-accent {
+      color: var(--accent);
+    }
+    .bg-accent-soft {
+      background-color: var(--accent-soft);
+    }
+    .border-accent-soft {
+      border-color: var(--accent-border);
+    }
+    .bar-accent {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+    .bottom-nav-safe {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+
+  <!-- ==================== FIXED TOP HEADER ==================== -->
+  <header class="dynamic-header sticky top-0 z-40 text-white shadow-md">
+    <div class="max-w-[680px] mx-auto px-3.5 pt-3 pb-3">
+      <!-- Row 1: Title, Live Clock & Share Button -->
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="min-w-0">
+          <h1 class="font-display text-base sm:text-lg font-extrabold tracking-tight truncate">
+            התוכנית הזוגית שלנו <span class="text-white/80 font-semibold text-xs">53+</span>
+          </h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-white/85 font-medium">
+            <span id="live-day-label">טוען...</span>
+            <span>•</span>
+            <span id="live-clock" class="font-bold tabular-nums">00:00:00</span>
+          </div>
+        </div>
+
+        <button type="button" data-action="open-share"
+          class="shrink-0 bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 rounded-xl px-3 py-2 text-xs font-bold text-white flex items-center gap-1.5 transition">
+          <span>📤</span>
+          <span>שיתוף / הורדה</span>
+        </button>
+      </div>
+
+      <!-- Row 2: Prominent 2-Button Profile Switcher -->
+      <div class="bg-black/20 p-1 rounded-2xl grid grid-cols-2 gap-1 border border-white/15">
+        <button type="button" data-profile="me" id="profile-btn-me"
+          class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1 bg-white text-teal-900 shadow-sm">
+          <span>👨</span>
+          <span class="truncate">התוכנית שלי (72 ← 66 ק״ג)</span>
+        </button>
+        <button type="button" data-profile="shiri" id="profile-btn-shiri"
+          class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1 text-white/90 hover:bg-white/10">
+          <span>👩</span>
+          <span class="truncate">שירי (80 ← 70 · סוכרת)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-[680px] mx-auto px-3.5 pt-4 space-y-4">
+
+    <!-- ==================== TAB 1: TODAY (היום) ==================== -->
+    <section id="panel-today" class="tab-panel fade-in space-y-4">
+
+      <!-- 7-Day Selector Strip (sticky at the top for quick access while scrolling) -->
+      <div id="day-strip-card" class="sticky z-30 -mt-4 -mx-3.5 px-3.5 pt-3 pb-3 bg-slate-100/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm">
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-bold text-slate-700">בחר יום בשבוע:</span>
+            <button type="button" data-action="select-today" class="text-xs font-bold text-accent hover:underline">חזור להיום</button>
+          </div>
+          <div id="day-strip" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Live "מה לעשות עכשיו?" Hero Card -->
+      <div class="dynamic-header text-white rounded-3xl p-4 shadow-md">
+        <div class="flex items-start gap-3">
+          <div id="hero-icon" class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">⏱️</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <span id="hero-pill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900">עכשיו</span>
+              <span id="hero-range" class="text-xs text-white/85 font-semibold tabular-nums"></span>
+            </div>
+            <h2 id="hero-title" class="font-display text-base sm:text-lg font-bold leading-snug">טוען משימה...</h2>
+            <p id="hero-desc" class="text-xs sm:text-sm text-white/90 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
+          <span class="text-white/80">הדבר הבא: <strong id="hero-next" class="text-white">--</strong></span>
+          <span id="hero-countdown" class="font-bold text-amber-300 shrink-0">--</span>
+        </div>
+      </div>
+
+      <!-- Diabetes Care Banner (Visible ONLY for Shiri) -->
+      <div id="shiri-diabetes-banner" class="hidden bg-fuchsia-50 border border-fuchsia-300 rounded-2xl p-3.5 shadow-sm space-y-1.5">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-purple-950">
+          <span>🩺</span>
+          <span>דגשי איזון סוכרת לשירי</span>
+        </div>
+        <ul class="text-xs text-purple-900 space-y-1 leading-relaxed">
+          <li>• <strong>סדר האכילה בצלחת:</strong> קודם ירקות ← אחר כך חלבון ושומן (טונה, גבינות, אבוקדו, טחינה) ← ורק בסוף את הפחמימה המדודה.</li>
+          <li>• <strong>הליכה אחרי האוכל:</strong> הליכה של 15–20 דקות מיד אחרי ארוחת צהריים או ערב מורידה משמעותית את קפיצת הסוכר.</li>
+          <li>• <strong>בטיחות ותרופות:</strong> מומלץ לעדכן את הרופא/ה או הדיאטנית לפני שינוי תפריט כדי להתאים מינוני תרופות/אינסולין ומדידות סוכר.</li>
+        </ul>
+      </div>
+
+      <!-- 3 Interactive Daily Trackers -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Protein Tracker -->
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-600">🥩 חלבון יומי</span>
+            <span id="tracker-protein-val" class="text-xs font-extrabold text-accent">0 / 125 ג׳</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2">
+            <div id="tracker-protein-bar" class="h-full bar-accent rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] text-slate-500">מארוחות + ידני</span>
+            <div class="flex gap-1">
+              <button type="button" data-action="protein-add" class="px-2.5 py-1 rounded-lg btn-accent text-[11px] font-bold">+10 ג׳</button>
+              <button type="button" data-action="protein-reset-manual" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Water / Soda Tracker -->
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-600">💧 מים / סודה</span>
+            <span id="tracker-water-val" class="text-xs font-extrabold text-sky-700">0.0 / 2.5 ל׳</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2">
+            <div id="tracker-water-bar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <button type="button" data-action="water-minus" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">−250</button>
+            <span id="tracker-water-cups" class="text-[11px] font-bold text-slate-600">0 כוסות</span>
+            <button type="button" data-action="water-plus" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold">+250 מ״ל</button>
+          </div>
+        </div>
+
+        <!-- Sleep & Cortisol Tracker -->
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-600">😴 שינה (קורטיזול)</span>
+            <span id="tracker-sleep-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">לא סומן</span>
+          </div>
+          <button type="button" data-action="toggle-sleep" id="btn-toggle-sleep"
+            class="w-full py-2 px-2.5 rounded-xl text-xs font-bold border transition bg-slate-50 border-slate-200 text-slate-700 hover:bg-emerald-50">
+            ⬜ ישנתי 7+ שעות הלילה
+          </button>
+          <p class="text-[10px] text-slate-500 mt-1.5 leading-snug">בגיל 53+ שינה טובה מורידה קורטיזול ושומן בטני.</p>
+        </div>
+      </div>
+
+      <!-- Shiri WFH Day Selector (Only visible for Shiri) -->
+      <div id="shiri-wfh-card" class="hidden bg-purple-50 border border-purple-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold text-purple-950">🏠 יום העבודה מהבית של שירי השבוע:</span>
+        <div id="shiri-wfh-buttons" class="flex flex-wrap gap-1"></div>
+      </div>
+
+      <!-- Office Morning Reminder Banner -->
+      <div id="office-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex items-start gap-2.5 shadow-sm">
+        <span class="text-xl shrink-0">🎒</span>
+        <div>
+          <h3 class="text-xs sm:text-sm font-extrabold text-amber-950">תזכורת בוקר ליום משרד!</h3>
+          <p id="office-banner-text" class="text-xs text-amber-900 mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Selected Day Chronological Timeline -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 id="timeline-heading" class="font-display text-base font-bold text-slate-900">לו״ז יומי</h2>
+            <p id="timeline-sub" class="text-[11px] text-slate-500"></p>
+          </div>
+          <span id="timeline-progress" class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent-soft text-accent border border-accent-soft">0/0</span>
+        </div>
+        <div id="timeline-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WORKOUTS (אימונים) ==================== -->
+    <section id="panel-workouts" class="tab-panel hidden fade-in space-y-4">
+
+      <!-- Weekly Overview Card -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 mb-1">תוכנית אימונים והליכות שבועית (53+)</h2>
+        <p class="text-xs text-slate-500 mb-3">הליכה כל יום (7/7) לשריפת שומן ואיזון סוכר + 3 אימוני כוח שומרי מפרקים בבית.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-sky-950">🚶 הליכה יומית — 7 ימים בשבוע</div>
+            <p class="text-xs text-sky-800 mt-1">א׳–ו׳: הליכה מהירה 35–45 דק׳ (3–4 ק״מ)<br/>שבת: הליכה זוגית קלה ונעימה</p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+            <div class="text-xs font-extrabold text-indigo-950">💪 קליסטניקס בבית — 3 פעמים בשבוע</div>
+            <p class="text-xs text-indigo-800 mt-1"><strong>ראשון</strong> 18:00 • <strong>שלישי</strong> 19:00 • <strong>חמישי</strong> 19:00<br/>30–40 דק׳ • שליטה מלאה בשמירה על המפרקים</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Walk Card with Couple SVG & Stopwatch -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-200 border-r-4 border-r-sky-600">
+        <div class="flex flex-col sm:flex-row items-center gap-3.5">
+          <div class="w-full sm:w-40 h-28 bg-sky-50 rounded-2xl border border-sky-100 flex items-center justify-center p-2 shrink-0">
+            <svg viewBox="0 0 180 110" class="w-full h-full" aria-label="איור הליכה זוגית">
+              <line x1="10" y1="96" x2="170" y2="96" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" />
+              <path d="M18 88 L42 88 M136 88 L162 88" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,4" stroke-linecap="round" />
+              <circle cx="72" cy="24" r="8" fill="#0f766e" />
+              <line x1="70" y1="33" x2="64" y2="61" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" />
+              <polyline points="68,39 82,48 91,41" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="64,61 77,77 86,94" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="64,61 52,78 42,92" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="116" cy="28" r="7.5" fill="#9333ea" />
+              <line x1="114" y1="36" x2="108" y2="62" stroke="#3b0764" stroke-width="4.5" stroke-linecap="round" />
+              <polyline points="112,42 125,50 134,44" fill="none" stroke="#db2777" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="108,62 120,77 128,94" fill="none" stroke="#3b0764" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="108,62 97,78 88,92" fill="none" stroke="#6b21a8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="flex-1 w-full">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="font-display text-base font-bold text-slate-900">הליכה יומית (35–45 דק׳)</h3>
+              <button type="button" data-action="toggle-walk-done" id="btn-walk-done"
+                class="px-3 py-1 rounded-xl text-xs font-bold border bg-slate-100 text-slate-700 border-slate-200 transition">
+                ⬜ בוצע היום
+              </button>
+            </div>
+            <p class="text-xs text-slate-600 mb-2">סטופר מובנה להליכה — עוזר לעקוב אחרי 35–45 דקות רצופות בקצב נמרץ.</p>
+            <div id="shiri-walk-tip" class="hidden mb-2 text-[11px] font-semibold text-purple-900 bg-fuchsia-50 border border-fuchsia-200 rounded-xl px-2.5 py-1.5">
+              🩺 <strong>טיפ סוכרת לשירי:</strong> יציאה להליכה של 15–20 דק׳ מיד אחרי ארוחת צהריים או ערב מונעת קפיצת סוכר בדם!
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <span id="walk-sw-display" class="font-display text-xl font-extrabold text-sky-700 tabular-nums">00:00:00</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-action="sw-toggle" id="btn-sw-toggle" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">▶ התחל</button>
+                <button type="button" data-action="sw-reset" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">↺ אפס</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown Timers: Warmup, Rest & Plank -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-md">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-300">⏱️ טיימר מנוחה, פלאנק וחימום</div>
+            <div id="cd-label" class="text-xs text-slate-300 mt-0.5">בחר זמן להתחלה</div>
+          </div>
+          <div id="cd-display" class="font-display text-3xl sm:text-4xl font-extrabold tabular-nums">00:00</div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-2.5">
+          <button type="button" data-timer="300" data-timer-label="חימום מפרקים (5 דק׳)" class="px-2.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs">🔥 חימום 5:00</button>
+          <button type="button" data-timer="60" data-timer-label="מנוחה בין סטים (60 שנ׳)" class="px-2.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs">מנוחה 60״</button>
+          <button type="button" data-timer="90" data-timer-label="מנוחה בין סטים (90 שנ׳)" class="px-2.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-bold text-xs">מנוחה 90״</button>
+          <button type="button" data-timer="30" data-timer-label="פלאנק (30 שניות)" class="px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">פלאנק 30״</button>
+          <button type="button" data-timer="45" data-timer-label="פלאנק (45 שניות)" class="px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">פלאנק 45״</button>
+          <button type="button" data-timer="60" data-timer-label="פלאנק (60 שניות)" class="px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">פלאנק 60״</button>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" data-action="cd-pause" id="btn-cd-pause" class="flex-1 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">⏸ השהה / המשך</button>
+          <button type="button" data-action="cd-reset" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-white text-xs font-bold">⏹ אפס טיימר</button>
+        </div>
+      </div>
+
+      <!-- Joint-Friendly 53+ Warm-up Card -->
+      <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div>
+            <span class="text-[10px] font-extrabold bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">שלב 1 • חובה בגיל 53+</span>
+            <h3 class="font-display text-base font-bold text-slate-900 mt-1">חימום מפרקים (5 דקות)</h3>
+          </div>
+          <button type="button" data-action="reset-warmup" class="text-xs font-bold text-amber-900 bg-white border border-amber-200 px-2.5 py-1.5 rounded-xl">נקה</button>
+        </div>
+        <div id="warmup-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- 5 Home Calisthenics Exercise Cards -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[10px] font-extrabold bg-accent-soft text-accent px-2 py-0.5 rounded-full">שלב 2 • ימים א׳ (18:00), ג׳ (19:00), ה׳ (19:00)</span>
+            <h3 class="font-display text-base font-bold text-slate-900 mt-1">5 תרגילי כוח בבית (3 סטים לכל תרגיל)</h3>
+          </div>
+          <button type="button" data-action="reset-sets" class="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 px-2.5 py-1.5 rounded-xl">נקה סטים</button>
+        </div>
+        <div id="exercises-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MEAL PREP (הכנה) ==================== -->
+    <section id="panel-prep" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-display text-base sm:text-lg font-bold text-slate-900">הכנת אוכל מראש (כל יומיים)</h2>
+          <button type="button" data-action="reset-prep" class="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 px-2.5 py-1.5 rounded-xl">אפס סימונים</button>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          3 סבבים קצרים של ~30 דקות בערבי ימי הבית שלך (<strong>שבת, שני ורביעי בערב</strong>). יום שישי בערב הוא <strong>🍽️ ארוחה משפחתית</strong> — אין צורך להכין במיוחד!
+        </p>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-950">
+          <strong>🧴 כלל בישול זוגי:</strong> את כל הירקות הצלויים והתוספות המשותפות מכינים עם <strong>תרסיס קנולה בלבד</strong> (בלי שמן זית) כדי שיתאימו גם לשירי.
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">💑 משותף לזוג</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">👨 שלי</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-purple-900">👩 שירי (מאוזן סוכרת)</span>
+        </div>
+      </div>
+
+      <div id="prep-rounds-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: GROCERY LIST (מכולת) ==================== -->
+    <section id="panel-grocery" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-bold text-slate-900">רשימת מכולת זוגית שבועית</h2>
+            <p class="text-[11px] text-slate-500">מותאמת אישית לשניכם + איזון סוכרת לשירי • גמבות לאנטיפסטי בלבד</p>
+          </div>
+          <span id="grocery-counter" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-accent-soft text-accent border border-accent-soft">0/0</span>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="grocery-bar" class="h-full bar-accent rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Filter Pills + Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-gfilter="all" class="gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white">הכל</button>
+            <button type="button" data-gfilter="shared" class="gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">💑 משותף</button>
+            <button type="button" data-gfilter="me" class="gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200">👨 שלי</button>
+            <button type="button" data-gfilter="shiri" class="gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-fuchsia-50 text-purple-900 border border-fuchsia-200">👩 שירי</button>
+          </div>
+          <button type="button" data-action="ask-reset-grocery" class="text-xs font-bold text-slate-500 hover:text-rose-600 bg-slate-100 px-2.5 py-1.5 rounded-xl">איפוס סימונים</button>
+        </div>
+
+        <!-- Inline Reset Confirm -->
+        <div id="grocery-reset-box" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-rose-900">לאפס את כל הסימונים לשבוע חדש?</span>
+          <div class="flex gap-1.5">
+            <button type="button" data-action="confirm-reset-grocery" class="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold">כן, אפס</button>
+            <button type="button" data-action="cancel-reset-grocery" class="px-3 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold">ביטול</button>
+          </div>
+        </div>
+
+        <!-- Add New Grocery Item Form -->
+        <form id="grocery-add-form" class="flex flex-wrap sm:flex-nowrap gap-2 pt-1">
+          <input id="grocery-new-text" type="text" placeholder="הוסף פריט חדש לרשימה..." required
+            class="flex-1 min-w-[150px] px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <select id="grocery-new-owner" class="px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50 text-slate-700">
+            <option value="shared">משותף</option>
+            <option value="me">שלי</option>
+            <option value="shiri">שירי</option>
+          </select>
+          <button type="submit" class="px-4 py-2 rounded-xl btn-accent text-xs sm:text-sm font-bold shrink-0">+ הוסף</button>
+        </form>
+      </div>
+
+      <div id="grocery-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: WEIGHT & 53+ HEALTH (מעקב) ==================== -->
+    <section id="panel-health" class="tab-panel hidden fade-in space-y-4">
+
+      <!-- Weight Progress Card -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div>
+            <h2 id="health-weight-title" class="font-display text-base sm:text-lg font-bold text-slate-900">מעקב משקל</h2>
+            <p class="text-[11px] text-slate-500">קצב יעד בריא: ~0.5 ק״ג בשבוע • שקילה בבוקר לפני אוכל</p>
+          </div>
+          <span id="health-current-weight" class="font-display text-xl font-extrabold text-accent">72.0 ק״ג</span>
+        </div>
+
+        <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
+          <span id="health-start-lbl">התחלה: 72</span>
+          <span id="health-rem-lbl" class="text-accent">נותרו 6.0 ק״ג</span>
+          <span id="health-goal-lbl">יעד: 66</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-3.5">
+          <div id="health-weight-bar" class="h-full bar-accent rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Log Weigh-in Form -->
+        <form id="weight-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3.5">
+          <input id="weight-val-input" type="number" step="0.1" min="35" max="180" placeholder="משקל (ק״ג)" required
+            class="px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <input id="weight-date-input" type="date"
+            class="px-3 py-2 rounded-xl border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <button type="submit" class="py-2 px-4 rounded-xl btn-accent text-sm font-bold">שמור שקילה</button>
+        </form>
+
+        <!-- Inline SVG Weight Chart -->
+        <div id="weight-svg-wrap" class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 mb-3"></div>
+
+        <!-- History List -->
+        <div id="weight-history" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Annual 53+ Blood Tests Checklist -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <h3 id="blood-title" class="font-display text-base font-bold text-slate-900 mb-1">🩺 בדיקות דם שנתיות מומלצות (53+)</h3>
+        <p class="text-xs text-slate-500 mb-3">נשמר בנפרד לכל פרופיל — חוסרים קטנים משפיעים על עייפות וקצב הירידה במשקל:</p>
+        <div id="blood-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 4 Golden Rules -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <h3 class="font-display text-base font-bold text-slate-900 mb-2.5">🏆 4 כללי הזהב להתמדה בגיל 53+</h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+          <li class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl"><span>🚶</span><span><strong>הליכה כל יום:</strong> 35–45 דקות יחד מורידות קורטיזול, מאזנות סוכר ושומרות על שריפת שומן יציבה.</span></li>
+          <li class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl"><span>🥩</span><span><strong>חלבון בכל ארוחה:</strong> 25–35 ג׳ חלבון בארוחה עיקרית שומרים על השריר ומונעים רעב.</span></li>
+          <li class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl"><span>🍽️</span><span><strong>שישי משפחתי בכיף:</strong> מתחילים מסלטים וירקות, חלבון איכותי ופחמימה מדודה בלי רגשות אשם.</span></li>
+          <li class="flex items-start gap-2 bg-slate-50 p-2.5 rounded-xl"><span>😴</span><span><strong>שינה ומים:</strong> 7+ שעות שינה ושתייה קבועה של מים/סודה הם המפתח להורדת הכרס.</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FIXED BOTTOM NAVIGATION BAR (5 TABS) ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_18px_rgba(15,23,42,0.08)] bottom-nav-safe">
+    <div class="max-w-[680px] mx-auto px-2 pt-2 grid grid-cols-5 gap-1">
+      <button type="button" data-tab="today" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition btn-accent">
+        <span class="text-base leading-none mb-0.5">🏠</span><span>היום</span>
+      </button>
+      <button type="button" data-tab="workouts" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100">
+        <span class="text-base leading-none mb-0.5">💪</span><span>אימונים</span>
+      </button>
+      <button type="button" data-tab="prep" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100">
+        <span class="text-base leading-none mb-0.5">🍳</span><span>הכנה</span>
+      </button>
+      <button type="button" data-tab="grocery" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100">
+        <span class="text-base leading-none mb-0.5">🛒</span><span>מכולת</span>
+      </button>
+      <button type="button" data-tab="health" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100">
+        <span class="text-base leading-none mb-0.5">📊</span><span>מעקב</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== SHARE / DOWNLOAD MODAL ==================== -->
+  <div id="share-modal" data-action="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-lg font-bold text-slate-900">📤 שיתוף והורדת הדף</h3>
+        <button type="button" data-action="close-share" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+        הורד את הקובץ <strong>couple_fitness_plan.html</strong> לשליחה בוואטסאפ או במייל, או גרור אותו לאתר חינמי כמו <strong>Netlify Drop</strong> לקבלת קישור קבוע לשני הטלפונים.
+      </p>
+      <div class="space-y-2.5">
+        <button type="button" data-action="download-html" class="w-full py-3 px-4 rounded-2xl btn-accent font-bold text-sm flex items-center justify-center gap-2 transition">
+          <span>📥</span><span>הורד כקובץ HTML</span>
+        </button>
+        <button type="button" data-action="copy-html" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+          <span>📋</span><span>העתק קוד HTML</span>
+        </button>
+      </div>
+      <div id="share-msg" class="hidden mt-3 text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CLEAN MODULAR JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- 1. SAFE LOCALSTORAGE WITH MEMORY FALLBACK ----------
+      const memStore = {};
+      function loadStore(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (raw) return Object.assign({}, fallback, JSON.parse(raw));
+        } catch (e) {}
+        if (memStore[key]) return Object.assign({}, fallback, memStore[key]);
+        return JSON.parse(JSON.stringify(fallback));
+      }
+      function saveStore(key, data) {
+        memStore[key] = JSON.parse(JSON.stringify(data));
+        try {
+          window.localStorage.setItem(key, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function todayISO() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function formatHebDate(iso) {
+        if (!iso || iso.indexOf('-') === -1) return iso || '';
+        const p = iso.split('-');
+        return p[2] + '.' + p[1] + '.' + p[0];
+      }
+
+      // ---------- 2. STATIC DATA ----------
+      const DAYS = [
+        { id: 0, short: 'א׳', name: 'יום ראשון' },
+        { id: 1, short: 'ב׳', name: 'יום שני' },
+        { id: 2, short: 'ג׳', name: 'יום שלישי' },
+        { id: 3, short: 'ד׳', name: 'יום רביעי' },
+        { id: 4, short: 'ה׳', name: 'יום חמישי' },
+        { id: 5, short: 'ו׳', name: 'יום שישי' },
+        { id: 6, short: 'ש׳', name: 'יום שבת' }
+      ];
+
+      const PROFILES = {
+        me: {
+          id: 'me',
+          name: 'התוכנית שלי',
+          startWeight: 72.0,
+          goalWeight: 66.0,
+          proteinGoal: 125,
+          waterGoalCups: 10,
+          dietSummary: '🚫 ללא: קוטג׳, אבוקדו, פטריות, טופו, טונה, שעועית ירוקה וגמבה טרייה (גמבות רק כאנטיפסטי צלוי) • ✅ עוף, בקר רזה, 3 ביצים בבוקר, פיתת כוסמין ומתוק קטן מבוקר בסוף ארוחה.'
+        },
+        shiri: {
+          id: 'shiri',
+          name: 'שירי',
+          startWeight: 80.0,
+          goalWeight: 70.0,
+          proteinGoal: 100,
+          waterGoalCups: 10,
+          dietSummary: '🩺 מאוזן סוכרת • 🚫 ללא: שמן זית/זיתים (קנולה בלבד), ביצים, בקר, עוף/הודו, דגים (חוץ מטונה), אגוזים/שקדים, טופו, כוסמת, קינואה, עדשים, פסטה מלאה/רגילה, שיבולת שועל, אורז לבן, תפו״א, תירס, תמרים ופתיבר • ✅ טונה במים, גבינות 5%, יוגורט יווני, מעדן חלבון 0% סוכר, חומוס, אדממה, אבוקדו, טחינה, פטריות, בורגול/גריסי פנינה, בסמטי מדוד וחצי בטטה.'
+        }
+      };
+
+      // Profile 1: "התוכנית שלי" (7 varied days)
+      const ME_MENUS = {
+        0: {
+          breakfast: { title: 'בוקר: חביתת ירק מ-3 ביצים + פיתת כוסמין', desc: 'חביתת ירק מ-3 ביצים (או 2 שלמות + חלבון) בתרסיס שמן + פיתת כוסמין + 2 כפות גבינה לבנה 5% + מלפפון ועגבנייה + קפה/תה.', protein: 32 },
+          lunch: { title: 'צהריים: חזה עוף בפפריקה ושום + אורז וברוקולי', desc: '180 ג׳ חזה עוף + כוס אורז + ברוקולי ואנטיפסטי גמבות צלוי (כפית שמן זית) + מתוק בסוף: קוביית שוקולד מריר 70%+.', protein: 42 },
+          snack: { title: 'ביניים: מעדן חלבון וניל + תפוח', desc: 'מעדן חלבון PRO/GO בטעם וניל + תפוח עץ פריך.', protein: 20 },
+          dinner: { title: 'ערב: פיתת כוסמין עם פסטרמה הודו וסלט', desc: 'פיתת כוסמין + 5 פרוסות פסטרמה הודו דלת שומן + סלט ירקות (ללא גמבה טרייה, כפית שמן זית) + מתוק: פתיבר עם תה.', protein: 31 }
+        },
+        1: {
+          breakfast: { title: 'בוקר: טוסט פיתת כוסמין צהובה 9% + 2 ביצים קשות', desc: 'טוסט פיתת כוסמין עם 2 פרוסות צהובה 9% + 2 ביצים קשות + עגבניות שרי ומלפפון + קפה/תה.', protein: 33 },
+          lunch: { title: 'צהריים: קציצות בקר רזה + תפו״א אפוי וכרובית', desc: '170 ג׳ קציצות בקר רזה אפויות + תפו״א בינוני אפוי + כרובית ואנטיפסטי גמבות + מתוק: תמר אחד עם 2 אגוזי מלך.', protein: 40 },
+          snack: { title: 'ביניים: מעדן חלבון שוקולד + בננה קטנה', desc: 'מעדן חלבון PRO/GO שוקולד + בננה קטנה לאנרגיה לפני ההליכה.', protein: 20 },
+          dinner: { title: 'ערב: שקשוקה עגבניות מ-3 ביצים + פיתת כוסמין', desc: 'שקשוקה עגבניות מ-3 ביצים (כפית שמן זית) + פיתת כוסמין + 5 זיתים + מתוק: חצי חטיף אנרגיה (עד 50 קל׳).', protein: 30 }
+        },
+        2: {
+          breakfast: { title: 'בוקר מהיר למשרד: 3 ביצים קשות + פיתת כוסמין', desc: '3 ביצים קשות + פיתת כוסמין + 2 כפות גבינה לבנה 5% + מלפפון ועגבנייה + קפה/תה.', protein: 32 },
+          lunch: { title: 'צהריים במשרד (קופסה): חזה עוף בגריל וכמון + פסטה', desc: '180 ג׳ חזה עוף בגריל וכמון + כוס פסטה + קישואים ואנטיפסטי גמבות + מתוק: קוביית שוקולד מריר 70%+.', protein: 42 },
+          snack: { title: 'ביניים במשרד: מעדן חלבון + אגס', desc: 'מעדן חלבון PRO/GO + אגס (מחזיק שבע עד האימון ב-19:00).', protein: 20 },
+          dinner: { title: 'ערב (אחרי אימון 19:00): שווארמה עוף בפיתת כוסמין', desc: 'פיתת כוסמין עם 150 ג׳ רצועות חזה עוף צרוב בתבלין שווארמה + סלט ירקות (כפית שמן זית) + חצי כוס גלידה לייט.', protein: 36 }
+        },
+        3: {
+          breakfast: { title: 'בוקר: מקושקשת מ-3 ביצים + בולגרית 5% ופיתה', desc: 'מקושקשת מ-3 ביצים + פיתת כוסמין + 60 ג׳ בולגרית 5% + מלפפון ועגבנייה + קפה/תה.', protein: 34 },
+          lunch: { title: 'צהריים: רצועות סינטה/בקר רזה + אורז וגזר צלוי', desc: '170 ג׳ בקר רזה מוקפץ + כוס אורז + גזר וברוקולי צלויים (כפית שמן זית) + מתוק: תמר עם 2 אגוזי מלך.', protein: 41 },
+          snack: { title: 'ביניים: מעדן חלבון שוקולד + 2 קלמנטינות', desc: 'מעדן חלבון PRO/GO + 2 קלמנטינות לפני ההליכה.', protein: 20 },
+          dinner: { title: 'ערב: סלט יווני בבולגרית 5% + ביצה ופיתה קלויה', desc: 'סלט יווני (ללא גמבה טרייה) עם 120 ג׳ בולגרית 5%, 6 זיתים וכפית שמן זית + ביצה קשה + פיתת כוסמין + פתיבר עם תה.', protein: 30 }
+        },
+        4: {
+          breakfast: { title: 'בוקר למשרד: כריך חביתה וצהובה 9% בפיתת כוסמין', desc: 'פיתת כוסמין עם חביתה מ-2 ביצים + ביצה קשה בצד + 2 פרוסות צהובה 9% + מלפפון + קפה/תה.', protein: 34 },
+          lunch: { title: 'צהריים במשרד (קופסה): קציצות בקר + פתיתים וכרובית', desc: '170 ג׳ קציצות בקר רזה + כוס פתיתים + כרובית ואנטיפסטי גמבות + מתוק: קוביית שוקולד מריר 70%+.', protein: 40 },
+          snack: { title: 'ביניים במשרד: מעדן חלבון וניל + תפוח', desc: 'מעדן חלבון PRO/GO + תפוח לקראת אימון הערב ב-19:00.', protein: 20 },
+          dinner: { title: 'ערב (אחרי אימון 19:00): פיתת פסטרמה + גבינה 5%', desc: 'פיתת כוסמין + 5 פרוסות פסטרמה דלת שומן + 2 כפות גבינה לבנה 5% + סלט ירקות + חצי חטיף אנרגיה.', protein: 32 }
+        },
+        5: {
+          breakfast: { title: 'בוקר שישי: 3 ביצי עין + פיתת כוסמין וסלט', desc: '3 ביצי עין בתרסיס שמן + פיתת כוסמין + 2 כפות גבינה לבנה 5% + סלט ישראלי קצוץ + קפה/תה.', protein: 32 },
+          lunch: { title: 'צהריים קליל (לפני שישי): חזה עוף + סלט גדול', desc: '160 ג׳ חזה עוף צרוב + סלט ירקות גדול עם כפית שמן זית (שומר מקום לארוחת הערב המשפחתית).', protein: 38 },
+          snack: { title: 'ביניים: מעדן חלבון + פרי', desc: 'מעדן חלבון PRO/GO + פרי טרי.', protein: 20 },
+          dinner: { title: '🍽️ ארוחה משפחתית – יום שישי', desc: 'אוכלים יחד בכיף בלי הכנה נפרדת: חצי צלחת סלטים/ירקות, מנת עוף/בקר, פחמימה או פרוסת חלה במידה וקינוח קטן אחד בסוף.', protein: 35 }
+        },
+        6: {
+          breakfast: { title: 'בוקר שבת: שקשוקה עם בולגרית 5% + פיתת כוסמין', desc: 'שקשוקה חמה מ-3 ביצים עם 50 ג׳ בולגרית 5% + פיתת כוסמין + ירקות חתוכים + קפה/תה.', protein: 33 },
+          lunch: { title: 'צהריים שבת: שיפודי חזה עוף / סינטה + בטטה צלויה', desc: '180 ג׳ חזה עוף או סינטה במחבת פסים + בטטה בינונית צלויה + קישואים ואנטיפסטי גמבות + קוביית שוקולד מריר.', protein: 42 },
+          snack: { title: 'ביניים: מעדן חלבון + 2 קלמנטינות', desc: 'מעדן חלבון PRO/GO + 2 קלמנטינות או אגס.', protein: 20 },
+          dinner: { title: 'ערב שבת: טוסט פיתת כוסמין צהובה 9% ופסטרמה', desc: 'טוסט פיתת כוסמין עם 2 פרוסות צהובה 9% ו-3 פרוסות פסטרמה + סלט ירקות + 5 זיתים + פתיבר עם תה.', protein: 31 }
+        }
+      };
+
+      // Profile 2: "שירי" (7 varied diabetes-adapted days, strict exclusions)
+      const SHIRI_MENUS = {
+        0: {
+          breakfast: { title: 'בוקר: פיתת כוסמין דלת פחמימה + קוטג׳ 5% ואבוקדו', desc: 'סלט ירקות + חצי גביע קוטג׳ 5% + רבע אבוקדו + פיתת כוסמין מלא/דלת פחמימה + קפה/תה ללא סוכר.', protein: 21 },
+          lunch: { title: 'צהריים (קופסה): קערת גרגירי חומוס, ירקות צלויים ובולגרית', desc: 'סלט ירקות + כרובית, קישוא ופטריות צלויים בקנולה + 90 ג׳ בולגרית 5% + כף טחינה + בסוף: חצי כוס גרגירי חומוס מבושלים.', protein: 31 },
+          snack: { title: 'ביניים: יוגורט יווני + תפוח ירוק וכפית טחינה', desc: 'גביע יוגורט יווני (או מעדן חלבון 0% סוכר) + תפוח ירוק חתוך עם כפית טחינה להאטת ספיגת הסוכר.', protein: 20 },
+          dinner: { title: 'ערב: פיתת כוסמין דלת פחמימה עם טונה במים ואבוקדו', titleAfterTraining: 'ערב (אחרי אימון 19:00): פיתת כוסמין דלת פחמימה עם טונה במים ואבוקדו', desc: 'סלט ירקות גדול עם לימון + קופסת טונה במים + רבע אבוקדו + פיתת כוסמין מלא/דלת פחמימה + קוביית שוקולד מריר 85%+.', protein: 32 }
+        },
+        1: {
+          breakfast: { title: 'בוקר: מעדן חלבון 0% סוכר + אגס וכפית טחינה', desc: 'מעדן חלבון ללא תוספת סוכר (0% סוכר) + אגס חתוך מעורבב עם כפית טחינה גולמית + ירקות טריים.', protein: 22 },
+          lunch: { title: 'צהריים (קופסה): טונה במים + פטריות בקנולה וחצי בטטה', desc: 'סלט ירקות + ברוקולי ופטריות צרובות בתרסיס קנולה + קופסת טונה במים + כף טחינה + בסוף: חצי בטטה בינונית אפויה.', protein: 33 },
+          snack: { title: 'ביניים: חצי גביע קוטג׳ 5% + מלפפון וגמבה', desc: 'חצי גביע קוטג׳ 5% עם מקלות ירקות (ללא פחמימה מהירה).', protein: 15 },
+          dinner: { title: 'ערב: טוסט פיתת כוסמין צהובה 9% ופטריות + ריקוטה', desc: 'סלט ירקות + 2 כפות ריקוטה 5% + טוסט פיתת כוסמין דלת פחמימה עם 2 פרוסות צהובה 9% ופטריות בקנולה + ג׳לי ללא סוכר.', protein: 28 }
+        },
+        2: {
+          breakfast: { title: 'בוקר: פיתת כוסמין דלת פחמימה + ריקוטה 5% ואבוקדו', desc: 'ירקות חתוכים + 3 כפות גבינת ריקוטה 5% + רבע אבוקדו + פיתת כוסמין מלא/דלת פחמימה + קפה/תה.', protein: 18 },
+          lunch: { title: 'צהריים (קופסה): סלט טונה עשיר + אדממה ובורגול מדוד', desc: 'סלט ירקות גדול + קופסת טונה במים + חצי כוס פולי אדממה + רבע אבוקדו + בסוף: חצי כוס בורגול מבושל.', protein: 36 },
+          snack: { title: 'ביניים: מעדן חלבון 0% סוכר + תפוח ירוק', desc: 'מעדן חלבון ללא תוספת סוכר יחד עם תפוח ירוק לקראת אימון הערב ב-19:00.', protein: 20 },
+          dinner: { title: 'ערב: אדממה חמים + צפתית 5% ולחם דל פחמימה', titleAfterTraining: 'ערב (אחרי אימון 19:00): אדממה חמים + צפתית 5% ולחם דל פחמימה', desc: 'סלט ירקות + כוס אדממה חמים עם מלח גס + 90 ג׳ צפתית 5% + פרוסת לחם דל פחמימה/כוסמין קל.', protein: 30 }
+        },
+        3: {
+          breakfast: { title: 'בוקר: קוטג׳ 5% + פטריות בקנולה ופיתת כוסמין', desc: 'ירקות חתוכים + חצי גביע קוטג׳ 5% + פטריות מוקפצות בתרסיס קנולה + פיתת כוסמין דלת פחמימה.', protein: 22 },
+          lunch: { title: 'צהריים: פטריות בקנולה + אדממה, צפתית ובסמטי מדוד', desc: 'סלט ירקות + פטריות וקישואים בקנולה + כוס אדממה + 80 ג׳ צפתית 5% + כף טחינה + בסוף: חצי כוס אורז בסמטי בלבד.', protein: 33 },
+          snack: { title: 'ביניים: יוגורט יווני + אגס וכפית טחינה', desc: 'יוגורט יווני + אגס חתוך וכפית טחינה (לא אוכלים פרי לבד).', protein: 18 },
+          dinner: { title: 'ערב: פיתת כוסמין דלת פחמימה עם טונה וטחינה', desc: 'סלט ישראלי גדול + קופסת טונה במים + כף טחינה גולמית + פיתת כוסמין דלת פחמימה + קוביית שוקולד מריר 85%+.', protein: 32 }
+        },
+        4: {
+          breakfast: { title: 'בוקר: כריך לחם דל פחמימה עם גבינה לבנה 5% ואבוקדו', desc: 'ירקות טריים + 2 פרוסות לחם דל פחמימה/כוסמין קל + 3 כפות גבינה לבנה 5% + רבע אבוקדו.', protein: 18 },
+          lunch: { title: 'צהריים (קופסה): גריסי פנינה (או בורגול) + חומוס ובולגרית', desc: 'סלט ירקות + כרובית ופטריות צלויים בקנולה + 90 ג׳ בולגרית 5% + חצי כוס גרגירי חומוס + בסוף: חצי כוס גריסי פנינה/בורגול.', protein: 31 },
+          snack: { title: 'ביניים: מעדן חלבון 0% סוכר + תפוח ירוק', desc: 'מעדן חלבון ללא תוספת סוכר + תפוח ירוק לפני האימון ב-19:00.', protein: 20 },
+          dinner: { title: 'ערב: טונה במים + אבוקדו וירקות + ג׳לי 0%', titleAfterTraining: 'ערב (אחרי אימון 19:00): טונה במים + אבוקדו וירקות + ג׳לי 0%', desc: 'סלט ירקות פריך + קופסת טונה במים + רבע אבוקדו + פיתת כוסמין דלת פחמימה + ג׳לי ללא סוכר.', protein: 32 }
+        },
+        5: {
+          breakfast: { title: 'בוקר שישי: קוטג׳ 5% + אבוקדו ופיתת כוסמין', desc: 'ירקות טריים + חצי גביע קוטג׳ 5% + רבע אבוקדו + פיתת כוסמין דלת פחמימה + קפה/תה.', protein: 21 },
+          lunch: { title: 'צהריים קליל (לפני שישי): סלט טונה וטחינה', desc: 'סלט ירקות גדול + קופסת טונה במים + כף טחינה גולמית (ללא פחמימה — שומר מקום ואיזון לערב).', protein: 30 },
+          snack: { title: 'ביניים: מעדן חלבון 0% סוכר + אגס', desc: 'מעדן חלבון ללא תוספת סוכר יחד עם אגס.', protein: 20 },
+          dinner: { title: '🍽️ ארוחה משפחתית – יום שישי (מאוזן סוכרת לשירי)', desc: 'טיפים לשולחן שישי: התחילי מסלטים ללא שמן זית/אגוזים, בחרי בחלבון מתאים (טונה/גרגירי חומוס/ירקות אפויים), פחמימה מדודה בסוף (או חצי פרוסת חלה), וקינוח ללא סוכר או קוביית שוקולד מריר 85%+. מומלצת הליכה קצרה של 15 דק׳ אחרי הארוחה.', protein: 28 }
+        },
+        6: {
+          breakfast: { title: 'בוקר שבת: יוגורט יווני + פירות יער/תפוח ירוק וריקוטה', desc: 'יוגורט יווני עם תפוח ירוק חתוך וכפית טחינה + פרוסת לחם דל פחמימה עם 2 כפות ריקוטה 5% + ירקות.', protein: 24 },
+          lunch: { title: 'צהריים שבת: טונה במים + חצי בטטה אפויה וברוקולי', desc: 'סלט ירקות + ברוקולי ופטריות צלויים בקנולה + קופסת טונה במים + כף טחינה + בסוף: חצי בטטה בינונית אפויה.', protein: 33 },
+          snack: { title: 'ביניים: חצי גביע קוטג׳ 5% + ירקות', desc: 'חצי גביע קוטג׳ 5% עם מלפפון ועגבנייה.', protein: 15 },
+          dinner: { title: 'ערב שבת: פיתת כוסמין דלת פחמימה עם בולגרית 5% ואבוקדו', desc: 'סלט ירקות עם לימון + 90 ג׳ בולגרית 5% + רבע אבוקדו + פיתת כוסמין דלת פחמימה + קוביית שוקולד מריר 85%+.', protein: 28 }
+        }
+      };
+
+      const WARMUP_ITEMS = [
+        { id: 'w1', text: 'סיבובי כתפיים אחורה וקדימה (20 סיבובים)' },
+        { id: 'w2', text: 'סיבובי אגן וצוואר עדינים (10 לכל צד)' },
+        { id: 'w3', text: '10 סקוואטים איטיים בלי מאמץ לשימון הברכיים' },
+        { id: 'w4', text: 'מתיחת גב חתול-פרה על ארבע (8 חזרות רגועות)' }
+      ];
+
+      const EXERCISES = [
+        { id: 'pushups', name: '1. שכיבות סמיכה (45°)', target: '8–15 חזרות • 3 סטים', tempo: '3 שנ׳ ירידה איטית', tip: 'שמור מרפקים בזווית 45° מהגוף (לא 90° הצידה). אם יש עומס בכתף או בשורש כף היד – בצע בשיפוע על שולחן יציב או שיש.' },
+        { id: 'squats', name: '2. סקוואטים איטיים', target: '12–15 חזרות • 3 סטים', tempo: '3 שנ׳ ירידה איטית', tip: 'רד לאט ובשליטה, ברכיים בקו כפות הרגליים, ועלה מהעקבים מבלי לנעול ברכיים באגרסיביות.' },
+        { id: 'superman', name: '3. משיכת גב (סופרמן)', target: '12–15 חזרות • 3 סטים', tempo: 'עצירה שנייה בכיווץ', tip: 'בשכיבה על הבטן, הרם מעט חזה ומשוך מרפקים אחורה לכיוון המותניים תוך כיווץ חזק של השכמות.' },
+        { id: 'glutebridge', name: '4. גשר עכוז (Glute Bridge)', target: '12–15 חזרות • 3 סטים', tempo: '3 שנ׳ ירידה איטית', tip: 'שומר על הגב התחתון ושורשי כפות הידיים. שכב על הגב, ברכיים כפופות, הרם אגן למעלה וכווץ ישבן.' },
+        { id: 'plank', name: '5. פלאנק – בטן סטטית', target: '30–60 שניות • 3 סטים', tempo: 'נשימה רגועה ויציבה', tip: 'הישען על האמות, שמור על גב ישר (בלי להפיל אגן), בטן וישבן אסופים לאורך כל הזמן.' }
+      ];
+
+      const EXERCISE_SVGS = {
+        pushups: '<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="14" y="92" width="172" height="5" rx="2.5" fill="#cbd5e1"/><circle cx="152" cy="48" r="8" fill="#0f766e"/><line x1="144" y1="53" x2="40" y2="86" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/><polyline points="136,56 138,74 142,91" fill="none" stroke="#0d9488" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="40" y1="86" x2="36" y2="92" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><path d="M104 34 L104 54 M99 49 L104 54 L109 49 M99 39 L104 34 L109 39" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">גוף ישר • מרפקים 45°</text></svg>',
+        squats: '<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="24" y="94" width="152" height="5" rx="2.5" fill="#cbd5e1"/><circle cx="96" cy="24" r="8" fill="#0f766e"/><line x1="98" y1="36" x2="136" y2="38" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/><line x1="94" y1="33" x2="78" y2="62" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/><polyline points="78,62 114,66 108,93" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 44 L54 70 M49 65 L54 70 L59 65" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="148" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">ירידה איטית</text><text x="148" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b">3 שניות</text></svg>',
+        superman: '<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="14" y="92" width="172" height="5" rx="2.5" fill="#cbd5e1"/><circle cx="154" cy="64" r="7.5" fill="#0f766e"/><path d="M36 74 Q98 95 146 70" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/><polyline points="138,73 116,64 128,58" fill="none" stroke="#0d9488" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 46 L104 46 M110 41 L104 46 L110 51" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">משיכת מרפקים אחורה</text></svg>',
+        glutebridge: '<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="14" y="92" width="172" height="5" rx="2.5" fill="#cbd5e1"/><circle cx="42" cy="84" r="7.5" fill="#0f766e"/><line x1="52" y1="88" x2="132" y2="54" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/><line x1="132" y1="54" x2="146" y2="91" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><line x1="56" y1="89" x2="94" y2="90" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/><path d="M98 76 L98 48 M93 53 L98 48 L103 53" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">הרמת אגן וכיווץ ישבן</text></svg>',
+        plank: '<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="14" y="92" width="172" height="5" rx="2.5" fill="#cbd5e1"/><circle cx="154" cy="59" r="7.5" fill="#0f766e"/><line x1="145" y1="63" x2="34" y2="82" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round"/><polyline points="138,65 138,90 158,90" fill="none" stroke="#0d9488" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="34" y1="82" x2="32" y2="91" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><line x1="36" y1="73" x2="144" y2="54" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,4"/><text x="100" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">גב ישר • בטן וישבן אסופים</text></svg>'
+      };
+
+      const PREP_ROUNDS = [
+        {
+          id: 'sat',
+          when: 'שבת בערב (20:30)',
+          forDays: 'לראשון ושני',
+          tasks: [
+            { owner: 'shared', text: 'תבנית ברוקולי, כרובית וקישואים צלויים בתרסיס קנולה בלבד' },
+            { owner: 'me', text: '180 ג׳ חזה עוף בפפריקה + 170 ג׳ קציצות בקר, אורז, תפו״א אפוי ואנטיפסטי גמבות (ליומיים שלי)' },
+            { owner: 'shiri', text: 'פטריות צלויות בקנולה + קערת גרגירי חומוס ובולגרית לראשון + חצי בטטה אפויה וברוקולי לשני (להוסיף טונה בבוקר)' }
+          ]
+        },
+        {
+          id: 'mon',
+          when: 'שני בערב (20:30)',
+          forDays: 'לשלישי (משרד!) ורביעי',
+          tasks: [
+            { owner: 'shared', text: 'תבנית ברוקולי, קישואים וגזר צלויים בתרסיס קנולה בלבד' },
+            { owner: 'me', text: '330 ג׳ חזה עוף בגריל וכמון + 170 ג׳ רצועות בקר, פסטה/אורז ואנטיפסטי גמבות (לשלישי במשרד ורביעי)' },
+            { owner: 'shiri', text: 'חצי כוס בורגול מבושל + אדממה חלוטים (לשלישי עם טונה) + חצי כוס אורז בסמטי ופטריות בקנולה (לרביעי)' }
+          ]
+        },
+        {
+          id: 'wed',
+          when: 'רביעי בערב (20:30)',
+          forDays: 'לחמישי (משרד!) + צהריים קליל לשישי',
+          tasks: [
+            { owner: 'shared', text: 'תבנית כרובית, קישואים וברוקולי צלויים בתרסיס קנולה בלבד' },
+            { owner: 'me', text: '170 ג׳ קציצות בקר + פתיתים ואנטיפסטי גמבות (למשרד חמישי) + 160 ג׳ חזה עוף לצהריים שישי' },
+            { owner: 'shiri', text: 'חצי כוס גריסי פנינה/בורגול + גרגירי חומוס, פטריות בקנולה ובולגרית (לחמישי במשרד) וטונה לצהריים שישי' }
+          ]
+        }
+      ];
+
+      const GROCERY_CATALOG = [
+        {
+          category: '🥩 חלבונים (עוף, בקר, ביצים וטונה)',
+          items: [
+            { id: 'g1', owner: 'me', text: 'חזה עוף טרי — 1.1 ק״ג' },
+            { id: 'g2', owner: 'me', text: 'בקר רזה (סינטה / טחון רזה לקציצות) — 700 ג׳' },
+            { id: 'g3', owner: 'me', text: 'פסטרמה הודו/עוף דלת שומן — 2 חבילות' },
+            { id: 'g4', owner: 'me', text: 'ביצים — 24–30 יח׳ (3 ביצים בבוקר)' },
+            { id: 'g5', owner: 'shiri', text: 'טונה במים — 6–7 קופסאות' }
+          ]
+        },
+        {
+          category: '🥛 מוצרי חלב ומעדני חלבון',
+          items: [
+            { id: 'g6', owner: 'me', text: 'מעדני חלבון PRO / GO — 7 יח׳' },
+            { id: 'g7', owner: 'shiri', text: 'מעדני חלבון 0% תוספת סוכר — 7 יח׳' },
+            { id: 'g8', owner: 'shared', text: 'גבינה לבנה 5% (2 גביעים) + צהובה 9% + בולגרית 5%' },
+            { id: 'g9', owner: 'shiri', text: 'קוטג׳ 5% (3 גביעים) + ריקוטה 5% + צפתית 5% + יוגורט יווני' }
+          ]
+        },
+        {
+          category: '🥙 פחמימות, דגנים וקטניות מותרות',
+          items: [
+            { id: 'g10', owner: 'shared', text: 'פיתות כוסמין מלא / דלות פחמימה — 3 חבילות' },
+            { id: 'g11', owner: 'me', text: 'אורז, פסטה, פתיתים ותפוחי אדמה (שלי)' },
+            { id: 'g12', owner: 'shared', text: 'בטטות — 3–4 יח׳ (לשירי חצי בטטה למנה)' },
+            { id: 'g13', owner: 'shiri', text: 'לחם דל פחמימה/כוסמין קל + אורז בסמטי + בורגול / גריסי פנינה' },
+            { id: 'g14', owner: 'shiri', text: 'גרגירי חומוס (מבושל/שימורים) + שקית אדממה קפואה' }
+          ]
+        },
+        {
+          category: '🥦 ירקות ופירות (ללא שעועית ירוקה)',
+          items: [
+            { id: 'g15', owner: 'shared', text: 'ברוקולי וכרובית (טרי או קפוא)' },
+            { id: 'g16', owner: 'shared', text: 'קישואים (4–5) + גזרים (4–5)' },
+            { id: 'g17', owner: 'shared', text: 'גמבות — לצלייה / אנטיפסטי בלבד (4 יח׳)' },
+            { id: 'g18', owner: 'shared', text: 'ירקות סלט: מלפפונים, עגבניות, חסה, לימונים' },
+            { id: 'g19', owner: 'shared', text: 'פירות: תפוחים ירוקים, אגסים (לשירי תמיד עם יוגורט/טחינה), בננות/קלמנטינות לשלי' },
+            { id: 'g20', owner: 'shiri', text: 'אבוקדו (3–4 יח׳) + 2 סלסלות פטריות טריות' }
+          ]
+        },
+        {
+          category: '🧴 שומנים, מתוקים מותאמים ושתייה',
+          items: [
+            { id: 'g21', owner: 'shared', text: 'תרסיס שמן קנולה (לכל הבישול המשותף!)' },
+            { id: 'g22', owner: 'shared', text: 'שישיית סודה ומים חופשי' },
+            { id: 'g23', owner: 'me', text: 'שמן זית, זיתים, אגוזי מלך, תמרים, פתיבר ושוקולד מריר 70%+ (שלי)' },
+            { id: 'g24', owner: 'shiri', text: 'טחינה גולמית מלאה + שוקולד מריר 85%+ + ג׳לי ללא סוכר' }
+          ]
+        }
+      ];
+
+      const BLOOD_TESTS_BASE = [
+        { id: 'bt1', text: 'ויטמין D (אנרגיה, שריר ומצב רוח)' },
+        { id: 'bt2', text: 'ויטמין B12 ופריטין (למניעת עייפות)' },
+        { id: 'bt3', text: 'סוכר בצום + HbA1c (איזון סוכר ואינסולין)' },
+        { id: 'bt4', text: 'פרופיל שומנים מלא (כולסטרול וטריגליצרידים)' }
+      ];
+
+      const BLOOD_TESTS_SHIRI = [
+        { id: 'bt5', text: 'בדיקת בלוטת התריס (TSH)' },
+        { id: 'bt6', text: 'מעקב מד סוכר / ייעוץ רופא-דיאטנית להתאמת תרופות' }
+      ];
+
+      // ---------- 3. APPLICATION STATE ----------
+      const STORE_KEY = 'couple_plan_53_v5_daily_reset';
+      const INITIAL_STATE = {
+        activeProfile: 'me',
+        activeTab: 'today',
+        selectedDay: new Date().getDay(),
+        shiriWfhDay: 3, // Wednesday default
+        groceryFilter: 'all',
+        profiles: {
+          me: {
+            dailyChecks: {},
+            manualProtein: {},
+            water: {},
+            sleep: {},
+            walkDone: {},
+            warmup: {},
+            sets: {},
+            blood: {},
+            weights: [{ date: todayISO(), value: 72.0 }]
+          },
+          shiri: {
+            dailyChecks: {},
+            manualProtein: {},
+            water: {},
+            sleep: {},
+            walkDone: {},
+            warmup: {},
+            sets: {},
+            blood: {},
+            weights: [{ date: todayISO(), value: 80.0 }]
+          }
+        },
+        prepChecks: {},
+        groceryChecks: {},
+        customGroceries: []
+      };
+
+      const state = loadStore(STORE_KEY, INITIAL_STATE);
+      if (!state.profiles || !state.profiles.me || !state.profiles.shiri) {
+        state.profiles = JSON.parse(JSON.stringify(INITIAL_STATE.profiles));
+      }
+
+      function persist() {
+        saveStore(STORE_KEY, state);
+      }
+
+      function curProfile() {
+        return state.profiles[state.activeProfile];
+      }
+
+      function isOfficeDay(pid, dayId) {
+        if (pid === 'me') return dayId === 2 || dayId === 4;
+        if (dayId === 5 || dayId === 6) return false;
+        return dayId !== state.shiriWfhDay;
+      }
+
+      function buildSchedule(pid, dayId) {
+        const office = isOfficeDay(pid, dayId);
+        const menu = (pid === 'me' ? ME_MENUS : SHIRI_MENUS)[dayId];
+        const isStrength = dayId === 0 || dayId === 2 || dayId === 4;
+        const list = [];
+
+        if (office) {
+          list.push({
+            id: 'pack',
+            start: '07:30',
+            end: '08:00',
+            icon: '🎒',
+            title: 'אריזת תיק אוכל למשרד',
+            desc: pid === 'me'
+              ? 'לקחת מהמקרר: קופסת צהריים מוכנה + מעדן חלבון + פרי + מים/סודה.'
+              : 'לקחת מהמקרר: קופסת צהריים מאוזנת לשירי + מעדן חלבון 0% סוכר + פרי + מים.',
+            protein: 0
+          });
+        }
+
+        list.push({
+          id: 'breakfast',
+          start: '08:30',
+          end: '09:15',
+          icon: '🍳',
+          title: menu.breakfast.title,
+          desc: menu.breakfast.desc,
+          protein: menu.breakfast.protein
+        });
+
+        list.push({
+          id: 'lunch',
+          start: '13:00',
+          end: '13:45',
+          icon: '🥗',
+          title: menu.lunch.title,
+          desc: menu.lunch.desc,
+          protein: menu.lunch.protein
+        });
+
+        list.push({
+          id: 'snack',
+          start: '16:30',
+          end: '17:00',
+          icon: '🍨',
+          title: menu.snack.title,
+          desc: menu.snack.desc,
+          protein: menu.snack.protein
+        });
+
+        if (dayId === 6) {
+          list.push({
+            id: 'walk',
+            start: '17:30',
+            end: '18:15',
+            icon: '🚶',
+            title: 'הליכה זוגית קלה בשבת (35–45 דק׳)',
+            desc: 'הליכה נעימה ורגועה — שומרים על רצף של 7 ימי הליכה בשבוע.',
+            protein: 0
+          });
+        } else if (isStrength) {
+          list.push({
+            id: 'walk',
+            start: office ? '18:15' : '17:15',
+            end: office ? '18:50' : '17:55',
+            icon: '🚶',
+            title: 'הליכה יומית (35–45 דק׳ • 3–4 ק״מ)',
+            desc: pid === 'shiri'
+              ? 'הליכה נמרצת (או 15–20 דק׳ מיד אחרי צהריים/ערב לאיזון סוכר).'
+              : 'הליכה נמרצת לשריפת שומן והורדת קורטיזול.',
+            protein: 0
+          });
+          list.push({
+            id: 'strength',
+            start: office ? '19:00' : '18:00',
+            end: office ? '19:40' : '18:40',
+            icon: '💪',
+            title: 'אימון קליסטניקס בבית (53+)',
+            desc: '5 דק׳ חימום מפרקים + 3 סטים מכל 5 התרגילים (ירידה איטית של 3 שניות).',
+            protein: 0
+          });
+        } else {
+          list.push({
+            id: 'walk',
+            start: '18:00',
+            end: '18:45',
+            icon: '🚶',
+            title: 'הליכה יומית מהירה (35–45 דק׳ • 3–4 ק״מ)',
+            desc: pid === 'shiri'
+              ? 'הליכה נמרצת מאזנת סוכר ומורידה קורטיזול (מומלץ גם אחרי ארוחה).'
+              : 'הליכה יומית נמרצת — שורפת שומן ומורידה קורטיזול בלי להעמיס על הברכיים.',
+            protein: 0
+          });
+        }
+
+        // Dinner is pushed later only when strength training happens after an office day
+        // (not hardcoded by weekday, so it stays correct if Shiri's WFH day changes)
+        const trainingAfterWork = isStrength && office;
+        list.push({
+          id: 'dinner',
+          start: trainingAfterWork ? '20:00' : '19:30',
+          end: trainingAfterWork ? '20:45' : '20:15',
+          icon: dayId === 5 ? '🍽️' : '🥙',
+          title: (trainingAfterWork && menu.dinner.titleAfterTraining) ? menu.dinner.titleAfterTraining : menu.dinner.title,
+          desc: menu.dinner.desc,
+          protein: menu.dinner.protein
+        });
+
+        if (pid === 'me' && (dayId === 6 || dayId === 1 || dayId === 3)) {
+          const prepText = dayId === 6
+            ? 'הכנת קופסאות לראשון ושני (משותף בקנולה + עוף/בקר לשלי + ירקות/חומוס/בטטה לשירי).'
+            : (dayId === 1
+              ? 'הכנת קופסאות לשלישי (משרד!) ורביעי.'
+              : 'הכנת קופסאות לחמישי (משרד!) + צהריים קליל לשישי.');
+          list.push({
+            id: 'prep',
+            start: '20:30',
+            end: '21:00',
+            icon: '🥘',
+            title: 'סבב הכנת אוכל מראש (30 דק׳)',
+            desc: prepText,
+            protein: 0
+          });
+        }
+
+        return list;
+      }
+
+      // ---------- 4. RENDERING FUNCTIONS ----------
+      function toMin(hhmm) {
+        const parts = hhmm.split(':');
+        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      }
+
+      function renderThemeAndHeader() {
+        const isShiri = state.activeProfile === 'shiri';
+        document.body.classList.toggle('theme-shiri', isShiri);
+
+        const btnMe = document.getElementById('profile-btn-me');
+        const btnShiri = document.getElementById('profile-btn-shiri');
+        if (isShiri) {
+          btnMe.className = 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1 text-white/90 hover:bg-white/10';
+          btnShiri.className = 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1 bg-white text-purple-900 shadow-sm';
+        } else {
+          btnMe.className = 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1 bg-white text-teal-900 shadow-sm';
+          btnShiri.className = 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition flex items-center justify-center gap-1 text-white/90 hover:bg-white/10';
+        }
+
+        document.querySelectorAll('.nav-tab-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-tab') === state.activeTab;
+          btn.className = active
+            ? 'nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition btn-accent'
+            : 'nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100';
+        });
+
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('hidden', panel.id !== 'panel-' + state.activeTab);
+        });
+      }
+
+      function renderLiveClockAndHero() {
+        const now = new Date();
+        const dayId = now.getDay();
+        const pid = state.activeProfile;
+        const office = isOfficeDay(pid, dayId);
+
+        document.getElementById('live-clock').textContent = now.toLocaleTimeString('he-IL', { hour12: false });
+        document.getElementById('live-day-label').textContent = DAYS[dayId].name + ' • ' + (office ? '🏢 יום משרד' : '🏠 יום בית');
+
+        const items = buildSchedule(pid, dayId);
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+        let current = null;
+        let next = null;
+
+        for (let i = 0; i < items.length; i++) {
+          const s = toMin(items[i].start);
+          const e = toMin(items[i].end);
+          if (nowMin >= s && nowMin <= e) current = items[i];
+          else if (s > nowMin && !next) next = items[i];
+        }
+
+        if (current) {
+          document.getElementById('hero-icon').textContent = current.icon;
+          document.getElementById('hero-pill').textContent = 'עכשיו בלו״ז';
+          document.getElementById('hero-range').textContent = current.start + ' – ' + current.end;
+          document.getElementById('hero-title').textContent = current.title;
+          document.getElementById('hero-desc').textContent = current.desc;
+        } else if (next) {
+          document.getElementById('hero-icon').textContent = '💧';
+          document.getElementById('hero-pill').textContent = 'בין משימות';
+          document.getElementById('hero-range').textContent = 'זמן למים או סודה';
+          document.getElementById('hero-title').textContent = 'שגרה רגועה — שמרו על שתיית מים';
+          document.getElementById('hero-desc').textContent = 'המשימה הבאה שלך היא "' + next.title + '" בשעה ' + next.start + '.';
+        } else {
+          document.getElementById('hero-icon').textContent = '😴';
+          document.getElementById('hero-pill').textContent = 'סוף יום';
+          document.getElementById('hero-range').textContent = 'הכנה לשינה (7+ שעות)';
+          document.getElementById('hero-title').textContent = 'הלו״ז להיום הסתיים — כל הכבוד!';
+          document.getElementById('hero-desc').textContent = 'שינה טובה מורידה קורטיזול ועוזרת לגוף לשרוף שומן בטני במהלך הלילה.';
+        }
+
+        if (next) {
+          const diff = toMin(next.start) - nowMin;
+          const h = Math.floor(diff / 60);
+          const m = diff % 60;
+          document.getElementById('hero-next').textContent = next.title;
+          document.getElementById('hero-countdown').textContent = h > 0 ? 'בעוד ' + h + ' שע׳ ו-' + m + ' דק׳' : 'בעוד ' + m + ' דק׳';
+        } else {
+          const tmr = (dayId + 1) % 7;
+          const tmrOff = isOfficeDay(pid, tmr);
+          document.getElementById('hero-next').textContent = tmrOff ? 'מחר יום משרד 🎒' : 'מחר יום בית 🏠';
+          document.getElementById('hero-countdown').textContent = tmrOff ? 'אריזה ב-07:30' : 'בוקר ב-08:30';
+        }
+      }
+
+      function renderTodayTab() {
+        const pid = state.activeProfile;
+        const meta = PROFILES[pid];
+        const pdata = curProfile();
+        const tKey = todayISO();
+        const todayDayId = new Date().getDay();
+
+        // Diabetes banner for Shiri
+        document.getElementById('shiri-diabetes-banner').classList.toggle('hidden', pid !== 'shiri');
+
+        // 1. Protein Tracker
+        const todayChecks = pdata.dailyChecks[tKey] || {};
+        const todaySched = buildSchedule(pid, todayDayId);
+        let mealProtein = 0;
+        todaySched.forEach(function (it) {
+          if (todayChecks[it.id] && it.protein) mealProtein += it.protein;
+        });
+        const totalProtein = mealProtein + (pdata.manualProtein[tKey] || 0);
+        document.getElementById('tracker-protein-val').textContent = totalProtein + ' / ' + meta.proteinGoal + ' ג׳';
+        document.getElementById('tracker-protein-bar').style.width = Math.min(100, (totalProtein / meta.proteinGoal) * 100) + '%';
+
+        // 2. Water Tracker
+        const cups = pdata.water[tKey] || 0;
+        const liters = (cups * 0.25).toFixed(2).replace(/\.00$/, '.0');
+        document.getElementById('tracker-water-val').textContent = liters + ' / 2.5 ל׳';
+        document.getElementById('tracker-water-cups').textContent = cups + ' כוסות';
+        document.getElementById('tracker-water-bar').style.width = Math.min(100, (cups / meta.waterGoalCups) * 100) + '%';
+
+        // 3. Sleep Tracker
+        const slept = !!pdata.sleep[tKey];
+        const sleepBadge = document.getElementById('tracker-sleep-badge');
+        const sleepBtn = document.getElementById('btn-toggle-sleep');
+        if (slept) {
+          sleepBadge.textContent = 'מצוין (7+ שע׳)';
+          sleepBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          sleepBtn.textContent = '✅ ישנתי 7+ שעות הלילה';
+          sleepBtn.className = 'w-full py-2 px-2.5 rounded-xl text-xs font-bold border transition bg-emerald-50 border-emerald-400 text-emerald-900';
+        } else {
+          sleepBadge.textContent = 'לא סומן';
+          sleepBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+          sleepBtn.textContent = '⬜ ישנתי 7+ שעות הלילה';
+          sleepBtn.className = 'w-full py-2 px-2.5 rounded-xl text-xs font-bold border transition bg-slate-50 border-slate-200 text-slate-700 hover:bg-emerald-50';
+        }
+
+        // Shiri WFH Day Selector
+        const wfhCard = document.getElementById('shiri-wfh-card');
+        if (pid === 'shiri') {
+          wfhCard.classList.remove('hidden');
+          document.getElementById('shiri-wfh-buttons').innerHTML = [0, 1, 2, 3, 4].map(function (dId) {
+            const active = state.shiriWfhDay === dId;
+            return '<button type="button" data-wfh-day="' + dId + '" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ' +
+              (active ? 'bg-purple-700 text-white border-purple-700' : 'bg-white text-purple-900 border-purple-200 hover:bg-purple-100') +
+              '">' + DAYS[dId].short + '</button>';
+          }).join('');
+        } else {
+          wfhCard.classList.add('hidden');
+        }
+
+        // 7-Day Selector Strip (shows the actual calendar date of this week, so it's
+        // clear each button is a specific day and its check-marks reset the following week)
+        const weekSunday = new Date();
+        weekSunday.setDate(weekSunday.getDate() - todayDayId);
+        document.getElementById('day-strip').innerHTML = DAYS.map(function (d) {
+          const selected = d.id === state.selectedDay;
+          const isToday = d.id === todayDayId;
+          const off = isOfficeDay(pid, d.id);
+          const dOfDate = new Date(weekSunday);
+          dOfDate.setDate(weekSunday.getDate() + d.id);
+          const dateLabel = String(dOfDate.getDate()).padStart(2, '0') + '.' + String(dOfDate.getMonth() + 1).padStart(2, '0');
+          return '<button type="button" data-day="' + d.id + '" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-bold transition ' +
+            (selected ? 'btn-accent border-transparent shadow-sm' : (isToday ? 'bg-accent-soft text-accent border-accent-soft' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100')) +
+            '"><span>' + d.short + '</span><span class="text-[9px] mt-0.5 font-semibold tabular-nums ' + (selected ? 'text-white/85' : 'opacity-70') + '">' + dateLabel + '</span><span class="text-[10px] mt-0.5">' + (off ? '🏢' : '🏠') + '</span></button>';
+        }).join('');
+
+        // Office Reminder & Diet Summary
+        const selOffice = isOfficeDay(pid, state.selectedDay);
+        const officeBanner = document.getElementById('office-banner');
+        if (selOffice) {
+          officeBanner.classList.remove('hidden');
+          document.getElementById('office-banner-text').textContent = pid === 'me'
+            ? 'לא לשכוח לקחת מהמקרר: קופסת צהריים מוכנה + מעדן חלבון + פרי + מים/סודה. אימון הערב ב-19:00.'
+            : 'לא לשכוח לקחת למשרד (שירי): קופסת צהריים מאוזנת סוכרת + מעדן חלבון 0% סוכר + פרי + מים.';
+        } else {
+          officeBanner.classList.add('hidden');
+        }
+        // Selected Day Timeline
+        const items = buildSchedule(pid, state.selectedDay);
+        const viewingToday = state.selectedDay === todayDayId;
+        const checks = viewingToday ? todayChecks : {};
+        const doneCount = items.filter(function (it) { return !!checks[it.id]; }).length;
+
+        document.getElementById('timeline-heading').textContent = DAYS[state.selectedDay].name + ' — ' + (selOffice ? 'יום משרד 🏢' : 'יום בית 🏠');
+        document.getElementById('timeline-sub').textContent = viewingToday
+          ? 'לחץ על כל שורה כדי לסמן V ולעדכן את מד החלבון'
+          : 'תצוגת תכנון מראש (הסימונים פעילים ליום הנוכחי)';
+        document.getElementById('timeline-progress').textContent = doneCount + '/' + items.length;
+
+        document.getElementById('timeline-list').innerHTML = items.map(function (it) {
+          const checked = !!checks[it.id];
+          return '<div ' + (viewingToday ? 'data-daily-item="' + it.id + '"' : '') + ' class="flex items-start gap-3 p-3 rounded-2xl border transition ' +
+            (viewingToday ? 'cursor-pointer active:scale-[0.99] ' : '') +
+            (checked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50/70 border-slate-200 hover:border-slate-300') + '">' +
+            '<div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 ' + (checked ? 'bg-emerald-600 text-white font-bold' : 'bg-white border border-slate-200') + '">' +
+            (checked ? '✓' : it.icon) + '</div>' +
+            '<div class="flex-1 min-w-0">' +
+            '<div class="flex flex-wrap items-center justify-between gap-1">' +
+            '<h3 class="font-bold text-xs sm:text-sm ' + (checked ? 'line-through text-slate-400' : 'text-slate-900') + '">' + it.title + '</h3>' +
+            '<div class="flex items-center gap-1">' +
+            (it.protein ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent-soft text-accent">~' + it.protein + ' ג׳</span>' : '') +
+            '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 tabular-nums">' + it.start + '–' + it.end + '</span>' +
+            '</div></div>' +
+            '<p class="text-xs text-slate-600 mt-1 leading-relaxed">' + it.desc + '</p>' +
+            '</div></div>';
+        }).join('');
+      }
+
+      function renderWorkoutsTab() {
+        const pdata = curProfile();
+        const tKey = todayISO();
+
+        document.getElementById('shiri-walk-tip').classList.toggle('hidden', state.activeProfile !== 'shiri');
+
+        // Walk done button
+        const walked = !!pdata.walkDone[tKey];
+        const walkBtn = document.getElementById('btn-walk-done');
+        walkBtn.textContent = walked ? '✅ בוצע היום' : '⬜ בוצע היום';
+        walkBtn.className = walked
+          ? 'px-3 py-1 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 transition'
+          : 'px-3 py-1 rounded-xl text-xs font-bold border bg-slate-100 text-slate-700 border-slate-200 hover:bg-emerald-50 transition';
+
+        // Warmup checklist (resets automatically each new day)
+        const todayWarmup = pdata.warmup[tKey] || {};
+        document.getElementById('warmup-list').innerHTML = WARMUP_ITEMS.map(function (w) {
+          const done = !!todayWarmup[w.id];
+          return '<button type="button" data-warmup="' + w.id + '" class="flex items-center gap-2 p-2.5 rounded-xl border text-right text-xs font-semibold transition ' +
+            (done ? 'bg-emerald-100 border-emerald-400 text-emerald-950 line-through' : 'bg-white border-amber-200 text-slate-800 hover:bg-amber-100/50') + '">' +
+            '<span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ' + (done ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900') + '">' + (done ? '✓' : '') + '</span>' +
+            '<span>' + w.text + '</span></button>';
+        }).join('');
+
+        // 5 Exercises with SVGs & 3 sets (resets automatically each new day)
+        const todaySets = pdata.sets[tKey] || {};
+        document.getElementById('exercises-list').innerHTML = EXERCISES.map(function (ex) {
+          let doneSets = 0;
+          let setsHtml = '';
+          for (let s = 1; s <= 3; s++) {
+            const key = ex.id + '-' + s;
+            const ok = !!todaySets[key];
+            if (ok) doneSets++;
+            setsHtml += '<button type="button" data-set="' + key + '" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ' +
+              (ok ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100') + '">' +
+              (ok ? '✓ ' : '') + 'סט ' + s + '</button>';
+          }
+          const allOk = doneSets === 3;
+          return '<div class="p-3.5 rounded-2xl border transition ' + (allOk ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white') + '">' +
+            '<div class="flex flex-col sm:flex-row gap-3">' +
+            '<div class="w-full sm:w-40 h-28 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0">' + EXERCISE_SVGS[ex.id] + '</div>' +
+            '<div class="flex-1 min-w-0">' +
+            '<div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">' +
+            '<h4 class="font-bold text-sm sm:text-base text-slate-900">' + ex.name + '</h4>' +
+            '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-soft text-accent">' + ex.target + '</span>' +
+            '</div>' +
+            '<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2 mb-2.5 leading-relaxed"><strong>' + ex.tempo + ':</strong> ' + ex.tip + '</p>' +
+            '<div class="flex flex-wrap gap-2">' + setsHtml + '</div>' +
+            '</div></div></div>';
+        }).join('');
+      }
+
+      function ownerBadge(owner) {
+        if (owner === 'shared') return '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 shrink-0">משותף</span>';
+        if (owner === 'me') return '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 shrink-0">שלי</span>';
+        return '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-100 text-purple-900 shrink-0">שירי</span>';
+      }
+
+      function renderPrepTab() {
+        document.getElementById('prep-rounds-list').innerHTML = PREP_ROUNDS.map(function (r) {
+          const tasksHtml = r.tasks.map(function (t, idx) {
+            const key = r.id + '-' + idx;
+            const done = !!state.prepChecks[key];
+            return '<button type="button" data-prep="' + key + '" class="w-full flex items-start gap-2.5 p-2.5 rounded-xl border text-right text-xs sm:text-sm transition ' +
+              (done ? 'bg-emerald-50 border-emerald-300 text-slate-400 line-through' : 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100') + '">' +
+              '<span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ' + (done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300') + '">' + (done ? '✓' : '') + '</span>' +
+              '<div class="flex-1"><div class="mb-1">' + ownerBadge(t.owner) + '</div><span>' + t.text + '</span></div></button>';
+          }).join('');
+
+          return '<div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">' +
+            '<div class="flex items-center justify-between gap-2 mb-2">' +
+            '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent-soft text-accent">' + r.when + '</span>' +
+            '<span class="text-xs font-bold text-slate-600">' + r.forDays + '</span>' +
+            '</div><div class="space-y-2">' + tasksHtml + '</div></div>';
+        }).join('');
+      }
+
+      function renderGroceryTab() {
+        document.querySelectorAll('.gfilter-btn').forEach(function (btn) {
+          const f = btn.getAttribute('data-gfilter');
+          const active = f === state.groceryFilter;
+          btn.className = active
+            ? 'gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm'
+            : (f === 'shared'
+              ? 'gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200'
+              : (f === 'me'
+                ? 'gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200'
+                : (f === 'shiri'
+                  ? 'gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-fuchsia-50 text-purple-900 border border-fuchsia-200'
+                  : 'gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700')));
+        });
+
+        const cats = GROCERY_CATALOG.slice();
+        if (state.customGroceries.length) {
+          cats.push({ category: '📝 פריטים אישיים שהוספנו', items: state.customGroceries });
+        }
+
+        let total = 0;
+        let checked = 0;
+        let html = '';
+
+        cats.forEach(function (cat) {
+          const filtered = cat.items.filter(function (it) {
+            total++;
+            if (state.groceryChecks[it.id]) checked++;
+            return state.groceryFilter === 'all' || it.owner === state.groceryFilter;
+          });
+          if (!filtered.length) return;
+
+          const itemsHtml = filtered.map(function (it) {
+            const done = !!state.groceryChecks[it.id];
+            const isCustom = it.id.indexOf('cust-') === 0;
+            return '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ' +
+              (done ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50 border-slate-200') + '">' +
+              '<button type="button" data-grocery="' + it.id + '" class="flex-1 flex items-center gap-2.5 text-right text-xs sm:text-sm font-medium ' + (done ? 'line-through text-slate-400' : 'text-slate-800') + '">' +
+              '<span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ' + (done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300') + '">' + (done ? '✓' : '') + '</span>' +
+              '<span class="flex-1">' + it.text + '</span>' + ownerBadge(it.owner) + '</button>' +
+              (isCustom ? '<button type="button" data-del-grocery="' + it.id + '" class="text-xs text-rose-600 font-bold px-1.5">✕</button>' : '') +
+              '</div>';
+          }).join('');
+
+          html += '<div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">' +
+            '<h3 class="font-display font-bold text-sm text-slate-900 mb-2.5">' + cat.category + '</h3>' +
+            '<div class="space-y-2">' + itemsHtml + '</div></div>';
+        });
+
+        document.getElementById('grocery-list').innerHTML = html || '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200">אין פריטים בסינון זה</div>';
+        document.getElementById('grocery-counter').textContent = checked + '/' + total;
+        document.getElementById('grocery-bar').style.width = total ? ((checked / total) * 100) + '%' : '0%';
+      }
+
+      function renderHealthTab() {
+        const pid = state.activeProfile;
+        const meta = PROFILES[pid];
+        const pdata = curProfile();
+        const weights = pdata.weights && pdata.weights.length ? pdata.weights : [{ date: todayISO(), value: meta.startWeight }];
+        const latest = weights[weights.length - 1].value;
+        const totalToLose = meta.startWeight - meta.goalWeight;
+        const lost = Math.max(0, meta.startWeight - latest);
+        const rem = Math.max(0, latest - meta.goalWeight);
+        const pct = Math.max(0, Math.min(100, (lost / totalToLose) * 100));
+
+        document.getElementById('health-weight-title').textContent = 'מעקב משקל — ' + meta.name;
+        document.getElementById('health-current-weight').textContent = latest.toFixed(1) + ' ק״ג';
+        document.getElementById('health-start-lbl').textContent = 'התחלה: ' + meta.startWeight;
+        document.getElementById('health-rem-lbl').textContent = rem === 0 ? '🎉 היעד הושג!' : 'נותרו ' + rem.toFixed(1) + ' ק״ג';
+        document.getElementById('health-goal-lbl').textContent = 'יעד: ' + meta.goalWeight;
+        document.getElementById('health-weight-bar').style.width = pct + '%';
+
+        const dateInput = document.getElementById('weight-date-input');
+        if (!dateInput.value) dateInput.value = todayISO();
+
+        // Inline SVG Chart
+        const vals = weights.map(function (w) { return w.value; });
+        const minW = Math.min(meta.goalWeight - 1, Math.min.apply(null, vals) - 1);
+        const maxW = Math.max(meta.startWeight + 1, Math.max.apply(null, vals) + 1);
+        const W = 480, H = 140, px = 38, py = 20;
+        const getX = function (i) { return weights.length === 1 ? W / 2 : px + (i / (weights.length - 1)) * (W - px * 2); };
+        const getY = function (v) { return py + ((maxW - v) / (maxW - minW)) * (H - py * 2); };
+        const goalY = getY(meta.goalWeight);
+        const strokeColor = pid === 'shiri' ? '#9333ea' : '#0f766e';
+
+        const pts = weights.map(function (w, i) { return getX(i) + ',' + getY(w.value); }).join(' ');
+        const dots = weights.map(function (w, i) {
+          return '<circle cx="' + getX(i) + '" cy="' + getY(w.value) + '" r="4.5" fill="' + strokeColor + '" stroke="#fff" stroke-width="2" />' +
+            '<text x="' + getX(i) + '" y="' + (getY(w.value) - 9) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">' + w.value.toFixed(1) + '</text>';
+        }).join('');
+
+        document.getElementById('weight-svg-wrap').innerHTML =
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-36 overflow-visible">' +
+          '<line x1="' + px + '" y1="' + goalY + '" x2="' + (W - px) + '" y2="' + goalY + '" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,5" />' +
+          '<text x="' + (px - 5) + '" y="' + (goalY + 3) + '" text-anchor="end" font-size="9" font-weight="700" fill="#059669">יעד ' + meta.goalWeight + '</text>' +
+          (weights.length > 1 ? '<polyline fill="none" stroke="' + strokeColor + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + pts + '" />' : '') +
+          dots + '</svg>';
+
+        // History list
+        document.getElementById('weight-history').innerHTML = weights.slice().reverse().slice(0, 8).map(function (w, revIdx) {
+          const realIdx = weights.length - 1 - revIdx;
+          return '<div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">' +
+            '<span class="font-semibold text-slate-600">' + formatHebDate(w.date) + '</span>' +
+            '<div class="flex items-center gap-3">' +
+            '<span class="font-extrabold text-slate-900">' + w.value.toFixed(1) + ' ק״ג</span>' +
+            (weights.length > 1 ? '<button type="button" data-del-weight="' + realIdx + '" class="text-rose-600 font-bold">מחק</button>' : '') +
+            '</div></div>';
+        }).join('');
+
+        // Blood tests checklist
+        const tests = pid === 'shiri' ? BLOOD_TESTS_BASE.concat(BLOOD_TESTS_SHIRI) : BLOOD_TESTS_BASE;
+        document.getElementById('blood-title').textContent = '🩺 בדיקות דם שנתיות מומלצות — ' + meta.name;
+        document.getElementById('blood-list').innerHTML = tests.map(function (bt) {
+          const done = !!pdata.blood[bt.id];
+          return '<button type="button" data-blood="' + bt.id + '" class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-right text-xs sm:text-sm font-medium transition ' +
+            (done ? 'bg-emerald-50 border-emerald-300 text-slate-400 line-through' : 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100') + '">' +
+            '<span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ' + (done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300') + '">' + (done ? '✓' : '') + '</span>' +
+            '<span>' + bt.text + '</span></button>';
+        }).join('');
+      }
+
+      function renderAll() {
+        renderThemeAndHeader();
+        renderLiveClockAndHero();
+        renderTodayTab();
+        renderWorkoutsTab();
+        renderPrepTab();
+        renderGroceryTab();
+        renderHealthTab();
+      }
+
+      // ---------- 5. TIMERS & STOPWATCH ----------
+      let swSec = 0;
+      let swInterval = null;
+      function updateStopwatchDisplay() {
+        const h = Math.floor(swSec / 3600);
+        const m = Math.floor((swSec % 3600) / 60);
+        const s = swSec % 60;
+        document.getElementById('walk-sw-display').textContent =
+          String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      let cdSec = 0;
+      let cdInterval = null;
+      let cdPaused = false;
+      function playBeep() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.5);
+        } catch (e) {}
+      }
+
+      function updateCountdownDisplay() {
+        const m = Math.floor(cdSec / 60);
+        const s = cdSec % 60;
+        document.getElementById('cd-display').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function startCountdown(seconds, label) {
+        if (cdInterval) clearInterval(cdInterval);
+        cdSec = seconds;
+        cdPaused = false;
+        document.getElementById('cd-label').textContent = label;
+        updateCountdownDisplay();
+        cdInterval = setInterval(function () {
+          if (cdPaused) return;
+          cdSec--;
+          updateCountdownDisplay();
+          if (cdSec <= 0) {
+            clearInterval(cdInterval);
+            cdInterval = null;
+            document.getElementById('cd-label').textContent = '✅ ' + label + ' — הסתיים!';
+            playBeep();
+          }
+        }, 1000);
+      }
+
+      // ---------- 6. SHARE / DOWNLOAD ----------
+      function getCleanHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        const modal = clone.querySelector('#share-modal');
+        if (modal) modal.classList.add('hidden');
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      function showShareMsg(txt) {
+        const el = document.getElementById('share-msg');
+        el.textContent = txt;
+        el.classList.remove('hidden');
+      }
+
+      // ---------- 7. UNIFIED CLICK & FORM EVENT DELEGATION ----------
+      document.addEventListener('click', function (e) {
+        // Profile switcher
+        const profBtn = e.target.closest('[data-profile]');
+        if (profBtn) {
+          state.activeProfile = profBtn.getAttribute('data-profile');
+          persist();
+          renderAll();
+          return;
+        }
+
+        // Bottom tab navigation
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          state.activeTab = tabBtn.getAttribute('data-tab');
+          persist();
+          renderThemeAndHeader();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        // Day selector
+        const dayBtn = e.target.closest('[data-day]');
+        if (dayBtn) {
+          state.selectedDay = parseInt(dayBtn.getAttribute('data-day'), 10);
+          persist();
+          renderTodayTab();
+          return;
+        }
+
+        // Shiri WFH day selector
+        const wfhBtn = e.target.closest('[data-wfh-day]');
+        if (wfhBtn) {
+          state.shiriWfhDay = parseInt(wfhBtn.getAttribute('data-wfh-day'), 10);
+          persist();
+          renderLiveClockAndHero();
+          renderTodayTab();
+          return;
+        }
+
+        // Daily timeline item checkbox
+        const dailyItem = e.target.closest('[data-daily-item]');
+        if (dailyItem) {
+          const itemId = dailyItem.getAttribute('data-daily-item');
+          const tKey = todayISO();
+          const pdata = curProfile();
+          if (!pdata.dailyChecks[tKey]) pdata.dailyChecks[tKey] = {};
+          pdata.dailyChecks[tKey][itemId] = !pdata.dailyChecks[tKey][itemId];
+          persist();
+          renderTodayTab();
+          return;
+        }
+
+        // Countdown timer preset
+        const timerBtn = e.target.closest('[data-timer]');
+        if (timerBtn) {
+          startCountdown(parseInt(timerBtn.getAttribute('data-timer'), 10), timerBtn.getAttribute('data-timer-label'));
+          return;
+        }
+
+        // Warmup checklist (stored per day, so it resets automatically tomorrow)
+        const warmupBtn = e.target.closest('[data-warmup]');
+        if (warmupBtn) {
+          const wid = warmupBtn.getAttribute('data-warmup');
+          const wKey = todayISO();
+          const wpdata = curProfile();
+          if (!wpdata.warmup[wKey]) wpdata.warmup[wKey] = {};
+          wpdata.warmup[wKey][wid] = !wpdata.warmup[wKey][wid];
+          persist();
+          renderWorkoutsTab();
+          return;
+        }
+
+        // Exercise set toggle (stored per day, so it resets automatically tomorrow)
+        const setBtn = e.target.closest('[data-set]');
+        if (setBtn) {
+          const sid = setBtn.getAttribute('data-set');
+          const sKey = todayISO();
+          const spdata = curProfile();
+          if (!spdata.sets[sKey]) spdata.sets[sKey] = {};
+          spdata.sets[sKey][sid] = !spdata.sets[sKey][sid];
+          persist();
+          renderWorkoutsTab();
+          return;
+        }
+
+        // Meal prep task toggle
+        const prepBtn = e.target.closest('[data-prep]');
+        if (prepBtn) {
+          const pid = prepBtn.getAttribute('data-prep');
+          state.prepChecks[pid] = !state.prepChecks[pid];
+          persist();
+          renderPrepTab();
+          return;
+        }
+
+        // Grocery filter
+        const gfilterBtn = e.target.closest('[data-gfilter]');
+        if (gfilterBtn) {
+          state.groceryFilter = gfilterBtn.getAttribute('data-gfilter');
+          persist();
+          renderGroceryTab();
+          return;
+        }
+
+        // Grocery item toggle
+        const groceryBtn = e.target.closest('[data-grocery]');
+        if (groceryBtn) {
+          const gid = groceryBtn.getAttribute('data-grocery');
+          state.groceryChecks[gid] = !state.groceryChecks[gid];
+          persist();
+          renderGroceryTab();
+          return;
+        }
+
+        // Delete custom grocery item
+        const delGrocery = e.target.closest('[data-del-grocery]');
+        if (delGrocery) {
+          const gid = delGrocery.getAttribute('data-del-grocery');
+          state.customGroceries = state.customGroceries.filter(function (i) { return i.id !== gid; });
+          delete state.groceryChecks[gid];
+          persist();
+          renderGroceryTab();
+          return;
+        }
+
+        // Delete weight entry
+        const delWeight = e.target.closest('[data-del-weight]');
+        if (delWeight) {
+          const idx = parseInt(delWeight.getAttribute('data-del-weight'), 10);
+          const arr = curProfile().weights;
+          if (arr.length > 1) {
+            arr.splice(idx, 1);
+            persist();
+            renderHealthTab();
+          }
+          return;
+        }
+
+        // Blood test toggle
+        const bloodBtn = e.target.closest('[data-blood]');
+        if (bloodBtn) {
+          const btid = bloodBtn.getAttribute('data-blood');
+          curProfile().blood[btid] = !curProfile().blood[btid];
+          persist();
+          renderHealthTab();
+          return;
+        }
+
+        // Named actions
+        const actEl = e.target.closest('[data-action]');
+        if (!actEl) return;
+        const action = actEl.getAttribute('data-action');
+        const tKey = todayISO();
+        const pdata = curProfile();
+
+        if (action === 'select-today') {
+          state.selectedDay = new Date().getDay();
+          persist();
+          renderTodayTab();
+        } else if (action === 'protein-add') {
+          pdata.manualProtein[tKey] = (pdata.manualProtein[tKey] || 0) + 10;
+          persist();
+          renderTodayTab();
+        } else if (action === 'protein-reset-manual') {
+          pdata.manualProtein[tKey] = 0;
+          persist();
+          renderTodayTab();
+        } else if (action === 'water-plus') {
+          pdata.water[tKey] = Math.min(16, (pdata.water[tKey] || 0) + 1);
+          persist();
+          renderTodayTab();
+        } else if (action === 'water-minus') {
+          pdata.water[tKey] = Math.max(0, (pdata.water[tKey] || 0) - 1);
+          persist();
+          renderTodayTab();
+        } else if (action === 'toggle-sleep') {
+          pdata.sleep[tKey] = !pdata.sleep[tKey];
+          persist();
+          renderTodayTab();
+        } else if (action === 'toggle-walk-done') {
+          pdata.walkDone[tKey] = !pdata.walkDone[tKey];
+          persist();
+          renderWorkoutsTab();
+        } else if (action === 'sw-toggle') {
+          const btn = document.getElementById('btn-sw-toggle');
+          if (swInterval) {
+            clearInterval(swInterval);
+            swInterval = null;
+            btn.textContent = '▶ המשך';
+          } else {
+            btn.textContent = '⏸ השהה';
+            swInterval = setInterval(function () {
+              swSec++;
+              updateStopwatchDisplay();
+            }, 1000);
+          }
+        } else if (action === 'sw-reset') {
+          if (swInterval) { clearInterval(swInterval); swInterval = null; }
+          swSec = 0;
+          updateStopwatchDisplay();
+          document.getElementById('btn-sw-toggle').textContent = '▶ התחל';
+        } else if (action === 'cd-pause') {
+          if (cdInterval) cdPaused = !cdPaused;
+        } else if (action === 'cd-reset') {
+          if (cdInterval) { clearInterval(cdInterval); cdInterval = null; }
+          cdSec = 0;
+          cdPaused = false;
+          document.getElementById('cd-label').textContent = 'בחר זמן להתחלה';
+          updateCountdownDisplay();
+        } else if (action === 'reset-warmup') {
+          pdata.warmup[todayISO()] = {};
+          persist();
+          renderWorkoutsTab();
+        } else if (action === 'reset-sets') {
+          pdata.sets[todayISO()] = {};
+          persist();
+          renderWorkoutsTab();
+        } else if (action === 'reset-prep') {
+          state.prepChecks = {};
+          persist();
+          renderPrepTab();
+        } else if (action === 'ask-reset-grocery') {
+          document.getElementById('grocery-reset-box').classList.remove('hidden');
+        } else if (action === 'cancel-reset-grocery') {
+          document.getElementById('grocery-reset-box').classList.add('hidden');
+        } else if (action === 'confirm-reset-grocery') {
+          state.groceryChecks = {};
+          persist();
+          document.getElementById('grocery-reset-box').classList.add('hidden');
+          renderGroceryTab();
+        } else if (action === 'open-share') {
+          document.getElementById('share-msg').classList.add('hidden');
+          document.getElementById('share-modal').classList.remove('hidden');
+        } else if (action === 'close-share') {
+          document.getElementById('share-modal').classList.add('hidden');
+        } else if (action === 'modal-backdrop' && e.target.id === 'share-modal') {
+          document.getElementById('share-modal').classList.add('hidden');
+        } else if (action === 'download-html') {
+          try {
+            const blob = new Blob([getCleanHtml()], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'couple_fitness_plan.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showShareMsg('✅ הקובץ couple_fitness_plan.html ירד בהצלחה!');
+          } catch (err) {
+            showShareMsg('לא ניתן להוריד ישירות — לחץ על "העתק קוד HTML".');
+          }
+        } else if (action === 'copy-html') {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = getCleanHtml();
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showShareMsg('✅ הקוד הועתק! אפשר להדביק ולשמור כקובץ .html');
+          } catch (err) {
+            showShareMsg('שגיאה בהעתקה — נסה להוריד את הקובץ.');
+          }
+        }
+      });
+
+      // Form submissions
+      document.getElementById('grocery-add-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('grocery-new-text');
+        const owner = document.getElementById('grocery-new-owner').value;
+        const text = input.value.trim();
+        if (!text) return;
+        state.customGroceries.push({ id: 'cust-' + Date.now(), owner: owner, text: text });
+        input.value = '';
+        persist();
+        renderGroceryTab();
+      });
+
+      document.getElementById('weight-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const valInput = document.getElementById('weight-val-input');
+        const dateInput = document.getElementById('weight-date-input');
+        const val = parseFloat(valInput.value);
+        if (isNaN(val) || val < 35 || val > 180) return;
+        curProfile().weights.push({ date: dateInput.value || todayISO(), value: val });
+        valInput.value = '';
+        persist();
+        renderHealthTab();
+      });
+
+      // ---------- 8. BOOT ----------
+      renderAll();
+      setInterval(renderLiveClockAndHero, 1000);
+    })();
+  </script>
+</body>
+</html>
