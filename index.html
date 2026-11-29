@@ -121,19 +121,25 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="max-w-[680px] mx-auto px-3.5 pt-4 space-y-4">
 
+    <!-- Shared 7-Day Selector Strip (Today + Workouts tabs) — sticky below the header so you
+         can jump between days and view history without losing your scroll position. -->
+    <div id="day-strip-card" class="hidden sticky z-30 -mt-4 -mx-3.5 px-3.5 pt-3 pb-3 bg-slate-100/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm">
+      <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-2 px-1 gap-1.5">
+          <button type="button" data-action="week-prev" class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm" aria-label="שבוע קודם">‹</button>
+          <span id="day-strip-week-label" class="flex-1 text-center text-xs font-bold text-slate-700 truncate"></span>
+          <button type="button" data-action="week-next" class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm" aria-label="שבוע הבא">›</button>
+          <button type="button" data-action="pick-date" class="shrink-0 px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">📅 תאריך</button>
+          <button type="button" data-action="select-today" class="shrink-0 text-xs font-bold text-accent hover:underline">היום</button>
+          <input type="date" id="day-strip-date-picker" class="sr-only" />
+        </div>
+        <div id="day-strip" class="grid grid-cols-7 gap-1.5"></div>
+        <p id="day-strip-history-note" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1.5 mt-2"></p>
+      </div>
+    </div>
+
     <!-- ==================== TAB 1: TODAY (היום) ==================== -->
     <section id="panel-today" class="tab-panel fade-in space-y-4">
-
-      <!-- 7-Day Selector Strip (sticky at the top for quick access while scrolling) -->
-      <div id="day-strip-card" class="sticky z-30 -mt-4 -mx-3.5 px-3.5 pt-3 pb-3 bg-slate-100/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm">
-        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200">
-          <div class="flex items-center justify-between mb-2 px-1">
-            <span class="text-xs font-bold text-slate-700">בחר יום בשבוע:</span>
-            <button type="button" data-action="select-today" class="text-xs font-bold text-accent hover:underline">חזור להיום</button>
-          </div>
-          <div id="day-strip" class="grid grid-cols-7 gap-1.5"></div>
-        </div>
-      </div>
 
       <!-- Live "מה לעשות עכשיו?" Hero Card -->
       <div class="dynamic-header text-white rounded-3xl p-4 shadow-md">
@@ -168,6 +174,7 @@
       </div>
 
       <!-- 3 Interactive Daily Trackers -->
+      <p id="trackers-history-note" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5"></p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <!-- Protein Tracker -->
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
@@ -180,7 +187,7 @@
           </div>
           <div class="flex items-center justify-between gap-1">
             <span class="text-[11px] text-slate-500">מארוחות + ידני</span>
-            <div class="flex gap-1">
+            <div id="protein-edit-row" class="flex gap-1">
               <button type="button" data-action="protein-sub" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">−10 ג׳</button>
               <button type="button" data-action="protein-add" class="px-2.5 py-1 rounded-lg btn-accent text-[11px] font-bold">+10 ג׳</button>
               <button type="button" data-action="protein-reset-manual" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold">↺</button>
@@ -197,7 +204,7 @@
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2">
             <div id="tracker-water-bar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div class="flex items-center justify-between gap-1">
+          <div id="water-edit-row" class="flex items-center justify-between gap-1">
             <button type="button" data-action="water-minus" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">−250</button>
             <span id="tracker-water-cups" class="text-[11px] font-bold text-slate-600">0 כוסות</span>
             <button type="button" data-action="water-plus" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold">+250 מ״ל</button>
@@ -267,6 +274,8 @@
         </div>
       </div>
 
+      <p id="workouts-history-note" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5"></p>
+
       <!-- Daily Walk Card with Couple SVG & Stopwatch -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-200 border-r-4 border-r-sky-600">
         <div class="flex flex-col sm:flex-row items-center gap-3.5">
@@ -298,26 +307,29 @@
             <div id="shiri-walk-tip" class="hidden mb-2 text-[11px] font-semibold text-purple-900 bg-fuchsia-50 border border-fuchsia-200 rounded-xl px-2.5 py-1.5">
               🩺 <strong>טיפ סוכרת לשירי:</strong> יציאה להליכה של 15–20 דק׳ מיד אחרי ארוחת צהריים או ערב מונעת קפיצת סוכר בדם!
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-              <span id="walk-sw-display" class="font-display text-xl font-extrabold text-sky-700 tabular-nums">00:00:00</span>
-              <div class="flex gap-1.5">
-                <button type="button" data-action="sw-toggle" id="btn-sw-toggle" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">▶ התחל</button>
-                <button type="button" data-action="sw-reset" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">↺ אפס</button>
+            <div id="walk-edit-section">
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                <span id="walk-sw-display" class="font-display text-xl font-extrabold text-sky-700 tabular-nums">00:00:00</span>
+                <div class="flex gap-1.5">
+                  <button type="button" data-action="sw-toggle" id="btn-sw-toggle" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">▶ התחל</button>
+                  <button type="button" data-action="sw-reset" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">↺ אפס</button>
+                </div>
+              </div>
+              <div class="mt-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                <p class="text-[11px] font-bold text-slate-600 mb-1.5">📲 נתוני השעון (ק״מ / דקות / קלוריות):</p>
+                <div class="grid grid-cols-3 gap-1.5 mb-1.5">
+                  <input type="number" step="0.1" min="0" id="walk-km-input" placeholder="ק״מ" class="w-full text-center text-sm rounded-lg border border-slate-300 px-1.5 py-1.5" />
+                  <input type="number" step="1" min="0" id="walk-min-input" placeholder="דקות" class="w-full text-center text-sm rounded-lg border border-slate-300 px-1.5 py-1.5" />
+                  <input type="number" step="1" min="0" id="walk-cal-input" placeholder="קלוריות" class="w-full text-center text-sm rounded-lg border border-slate-300 px-1.5 py-1.5" />
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" data-action="fill-walk-from-sw" class="flex-1 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">⏱ מלא דקות מהסטופר</button>
+                  <button type="button" data-action="save-walk-log" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">💾 שמור הליכה</button>
+                </div>
+                <p id="walk-log-saved" class="hidden text-[11px] font-semibold text-emerald-700 mt-1.5"></p>
               </div>
             </div>
-            <div class="mt-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-              <p class="text-[11px] font-bold text-slate-600 mb-1.5">📲 נתוני השעון (ק״מ / דקות / קלוריות):</p>
-              <div class="grid grid-cols-3 gap-1.5 mb-1.5">
-                <input type="number" step="0.1" min="0" id="walk-km-input" placeholder="ק״מ" class="w-full text-center text-sm rounded-lg border border-slate-300 px-1.5 py-1.5" />
-                <input type="number" step="1" min="0" id="walk-min-input" placeholder="דקות" class="w-full text-center text-sm rounded-lg border border-slate-300 px-1.5 py-1.5" />
-                <input type="number" step="1" min="0" id="walk-cal-input" placeholder="קלוריות" class="w-full text-center text-sm rounded-lg border border-slate-300 px-1.5 py-1.5" />
-              </div>
-              <div class="flex gap-1.5">
-                <button type="button" data-action="fill-walk-from-sw" class="flex-1 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">⏱ מלא דקות מהסטופר</button>
-                <button type="button" data-action="save-walk-log" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">💾 שמור הליכה</button>
-              </div>
-              <p id="walk-log-saved" class="hidden text-[11px] font-semibold text-emerald-700 mt-1.5"></p>
-            </div>
+            <p id="walk-readonly-summary" class="hidden text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 mt-2"></p>
           </div>
         </div>
       </div>
@@ -331,31 +343,35 @@
         <button type="button" data-action="cd-reset">⏹ אפס טיימר</button>
       </div>
 
-      <!-- Joint-Friendly 53+ Warm-up Card -->
-      <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <div>
-            <span class="text-[10px] font-extrabold bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">שלב 1 • חובה בגיל 53+</span>
-            <h3 class="font-display text-base font-bold text-slate-900 mt-1">חימום מפרקים (5 דקות)</h3>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-timer="300" data-timer-label="חימום מפרקים (5 דק׳)" class="text-xs font-bold text-amber-950 bg-amber-400 hover:bg-amber-300 px-2.5 py-1.5 rounded-xl">🔥 5:00</button>
-            <button type="button" data-action="reset-warmup" class="text-xs font-bold text-amber-900 bg-white border border-amber-200 px-2.5 py-1.5 rounded-xl">נקה</button>
-          </div>
-        </div>
-        <div id="warmup-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-      </div>
+      <p id="rest-day-note" class="hidden text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-2xl px-4 py-3 text-center"></p>
 
-      <!-- 5 Home Calisthenics Exercise Cards -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <div>
-            <span class="text-[10px] font-extrabold bg-accent-soft text-accent px-2 py-0.5 rounded-full">שלב 2 • ימים א׳ (18:00), ג׳ (19:00), ה׳ (19:00)</span>
-            <h3 class="font-display text-base font-bold text-slate-900 mt-1">5 תרגילי כוח בבית (3 סטים לכל תרגיל)</h3>
+      <div id="strength-training-section" class="space-y-4">
+        <!-- Joint-Friendly 53+ Warm-up Card -->
+        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div>
+              <span class="text-[10px] font-extrabold bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">שלב 1 • חובה בגיל 53+</span>
+              <h3 class="font-display text-base font-bold text-slate-900 mt-1">חימום מפרקים (5 דקות)</h3>
+            </div>
+            <div id="warmup-header-actions" class="flex items-center gap-1.5">
+              <button type="button" data-timer="300" data-timer-label="חימום מפרקים (5 דק׳)" class="text-xs font-bold text-amber-950 bg-amber-400 hover:bg-amber-300 px-2.5 py-1.5 rounded-xl">🔥 5:00</button>
+              <button type="button" data-action="reset-warmup" class="text-xs font-bold text-amber-900 bg-white border border-amber-200 px-2.5 py-1.5 rounded-xl">נקה</button>
+            </div>
           </div>
-          <button type="button" data-action="reset-sets" class="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 px-2.5 py-1.5 rounded-xl">נקה סטים</button>
+          <div id="warmup-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
-        <div id="exercises-list" class="space-y-3"></div>
+
+        <!-- 5 Home Calisthenics Exercise Cards -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[10px] font-extrabold bg-accent-soft text-accent px-2 py-0.5 rounded-full">שלב 2 • ימים א׳ (18:00), ג׳ (19:00), ה׳ (19:00)</span>
+              <h3 class="font-display text-base font-bold text-slate-900 mt-1">5 תרגילי כוח בבית (3 סטים לכל תרגיל)</h3>
+            </div>
+            <button type="button" id="btn-reset-sets" data-action="reset-sets" class="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 px-2.5 py-1.5 rounded-xl">נקה סטים</button>
+          </div>
+          <div id="exercises-list" class="space-y-3"></div>
+        </div>
       </div>
     </section>
 
@@ -585,6 +601,38 @@
       function todayISO() {
         const d = new Date();
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function isoFromDate(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function dateFromISO(iso) {
+        return new Date(iso + 'T00:00:00');
+      }
+
+      // Sunday of the week containing the given ISO date (local time) — used to lay out the
+      // 7-day strip around whichever date is currently selected (not necessarily this week).
+      function weekSundayForISO(iso) {
+        const d = dateFromISO(iso);
+        d.setDate(d.getDate() - d.getDay());
+        return d;
+      }
+
+      function dateForDayIdInWeek(weekSunday, dayId) {
+        const d = new Date(weekSunday);
+        d.setDate(d.getDate() + dayId);
+        return d;
+      }
+
+      // Real calendar date (YYYY-MM-DD) currently selected in the day-strip — this is the key
+      // used to read/write that day's actual historical data. Defaults to real "today".
+      function selectedDateISO() {
+        return state.selectedDate || todayISO();
+      }
+
+      function selectedDayOfWeek() {
+        return dateFromISO(selectedDateISO()).getDay();
       }
 
       function formatHebDate(iso) {
@@ -870,7 +918,7 @@
       const INITIAL_STATE = {
         activeProfile: 'me',
         activeTab: 'today',
-        selectedDay: new Date().getDay(),
+        selectedDate: new Date().getFullYear() + '-' + String(new Date().getMonth() + 1).padStart(2, '0') + '-' + String(new Date().getDate()).padStart(2, '0'),
         shiriWfhDay: 3, // Wednesday default
         groceryFilter: 'all',
         prepFilter: 'all',
@@ -918,6 +966,15 @@
       if (!state.profiles.shiri.waterNotified) state.profiles.shiri.waterNotified = {};
       if (!state.profiles.me.walkLog) state.profiles.me.walkLog = {};
       if (!state.profiles.shiri.walkLog) state.profiles.shiri.walkLog = {};
+      // Migrate from the old day-of-week-only selector to a real selected date (so arbitrary
+      // past/future dates — not just the current week — can be viewed via the date picker).
+      if (!state.selectedDate) {
+        const d = new Date();
+        if (typeof state.selectedDay === 'number' && state.selectedDay !== d.getDay()) {
+          d.setDate(d.getDate() - d.getDay() + state.selectedDay);
+        }
+        state.selectedDate = isoFromDate(d);
+      }
 
       function persist() {
         saveStore(STORE_KEY, state);
@@ -1091,6 +1148,16 @@
         document.querySelectorAll('.tab-panel').forEach(function (panel) {
           panel.classList.toggle('hidden', panel.id !== 'panel-' + state.activeTab);
         });
+
+        // The shared day-selector strip is only relevant on the Today/Workouts tabs (both are
+        // date-aware); keep it pinned right below the header, whose height can vary.
+        const stripCard = document.getElementById('day-strip-card');
+        const showStrip = state.activeTab === 'today' || state.activeTab === 'workouts';
+        stripCard.classList.toggle('hidden', !showStrip);
+        if (showStrip) {
+          const header = document.querySelector('header');
+          stripCard.style.top = header.offsetHeight + 'px';
+        }
       }
 
       function renderLiveClockAndHero() {
@@ -1212,18 +1279,63 @@
         }
       }
 
+      // Shared 7-day selector strip, used by both the Today and Workouts tabs, so days (and
+      // their history) can be browsed consistently across both. The strip always shows the
+      // calendar week (Sun–Sat) containing the currently selected date, with ‹ › buttons to
+      // move a whole week at a time, and a date-picker to jump straight to any date/month.
+      function renderDaySelectorStrip() {
+        const pid = state.activeProfile;
+        const todayKey = todayISO();
+        const selKey = selectedDateISO();
+        const weekSunday = weekSundayForISO(selKey);
+
+        const weekEnd = dateForDayIdInWeek(weekSunday, 6);
+        document.getElementById('day-strip-week-label').textContent =
+          String(weekSunday.getDate()).padStart(2, '0') + '.' + String(weekSunday.getMonth() + 1).padStart(2, '0') + ' – ' +
+          String(weekEnd.getDate()).padStart(2, '0') + '.' + String(weekEnd.getMonth() + 1).padStart(2, '0') + '.' + weekEnd.getFullYear();
+
+        document.getElementById('day-strip').innerHTML = DAYS.map(function (d) {
+          const dOfDate = dateForDayIdInWeek(weekSunday, d.id);
+          const dIso = isoFromDate(dOfDate);
+          const selected = dIso === selKey;
+          const isToday = dIso === todayKey;
+          const off = isOfficeDay(pid, d.id);
+          const dateLabel = String(dOfDate.getDate()).padStart(2, '0') + '.' + String(dOfDate.getMonth() + 1).padStart(2, '0');
+          return '<button type="button" data-date="' + dIso + '" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-bold transition ' +
+            (selected ? 'btn-accent border-transparent shadow-sm' : (isToday ? 'bg-accent-soft text-accent border-accent-soft' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100')) +
+            '"><span>' + d.short + '</span><span class="text-[9px] mt-0.5 font-semibold tabular-nums ' + (selected ? 'text-white/85' : 'opacity-70') + '">' + dateLabel + '</span><span class="text-[10px] mt-0.5">' + (off ? '🏢' : '🏠') + '</span></button>';
+        }).join('');
+
+        const datePicker = document.getElementById('day-strip-date-picker');
+        if (document.activeElement !== datePicker) datePicker.value = selKey;
+
+        const note = document.getElementById('day-strip-history-note');
+        if (selKey === todayKey) {
+          note.classList.add('hidden');
+        } else {
+          note.classList.remove('hidden');
+          note.textContent = '📅 צופה בהיסטוריה של ' + DAYS[selectedDayOfWeek()].name + ' (' + formatHebDate(selKey) + ') — תצוגה בלבד.';
+        }
+      }
+
       function renderTodayTab() {
         const pid = state.activeProfile;
         const meta = PROFILES[pid];
         const pdata = curProfile();
         const tKey = todayISO();
         const todayDayId = new Date().getDay();
+        const selKey = selectedDateISO();
+        const viewingToday = selKey === tKey;
+        const selDayOfWeek = selectedDayOfWeek();
+
+        renderDaySelectorStrip();
 
         // Diabetes banner for Shiri
         document.getElementById('shiri-diabetes-banner').classList.toggle('hidden', pid !== 'shiri');
 
         // Keep the "strength training" row in sync with real progress from the Workouts tab
-        // (warmup + sets), instead of relying on a separate manual checkbox.
+        // (warmup + sets), instead of relying on a separate manual checkbox. This always tracks
+        // real "today", regardless of which day is being viewed in the day-strip.
         if (!pdata.dailyChecks[tKey]) pdata.dailyChecks[tKey] = {};
         const totalWorkout = WARMUP_ITEMS.length + EXERCISE_COUNT * 3;
         const doneWorkout = Object.keys(pdata.warmup[tKey] || {}).filter(function (k) { return pdata.warmup[tKey][k]; }).length +
@@ -1234,27 +1346,48 @@
           persist();
         }
 
-        // 1. Protein Tracker
-        const todayChecks = pdata.dailyChecks[tKey] || {};
-        const todaySched = buildSchedule(pid, todayDayId);
-        let mealProtein = 0;
-        todaySched.forEach(function (it) {
-          if (todayChecks[it.id] && it.protein) mealProtein += it.protein;
+        // The hero trackers (protein/water/sleep) and the schedule timeline below all reflect
+        // the *selected* day's real historical data; editing is only allowed for real "today".
+        const selChecks = pdata.dailyChecks[selKey] || {};
+        const items = buildSchedule(pid, selDayOfWeek);
+
+        // Show/hide the "viewing history — read only" note and enable/disable the edit controls.
+        const historyNote = document.getElementById('trackers-history-note');
+        historyNote.classList.toggle('hidden', viewingToday);
+        if (!viewingToday) {
+          historyNote.textContent = '📅 צופה בנתוני ' + DAYS[selDayOfWeek].name + ' (' + formatHebDate(selKey) + ') — תצוגה בלבד. לעדכון יש לחזור ליום הנוכחי.';
+        }
+        ['protein-edit-row', 'water-edit-row'].forEach(function (id) {
+          const el = document.getElementById(id);
+          el.classList.toggle('opacity-40', !viewingToday);
+          el.classList.toggle('pointer-events-none', !viewingToday);
         });
-        const totalProtein = mealProtein + (pdata.manualProtein[tKey] || 0);
+        document.getElementById('btn-toggle-sleep').disabled = !viewingToday;
+        document.getElementById('btn-toggle-sleep').classList.toggle('opacity-40', !viewingToday);
+
+        // 1. Protein Tracker
+        let mealProtein = 0;
+        items.forEach(function (it) {
+          if (selChecks[it.id] && it.protein) mealProtein += it.protein;
+        });
+        const totalProtein = mealProtein + (pdata.manualProtein[selKey] || 0);
         document.getElementById('tracker-protein-val').textContent = totalProtein + ' / ' + meta.proteinGoal + ' ג׳';
         document.getElementById('tracker-protein-bar').style.width = Math.min(100, (totalProtein / meta.proteinGoal) * 100) + '%';
 
         // 2. Water Tracker
-        const cups = pdata.water[tKey] || 0;
+        const cups = pdata.water[selKey] || 0;
         const liters = (cups * 0.25).toFixed(2).replace(/\.00$/, '.0');
         document.getElementById('tracker-water-val').textContent = liters + ' / 2.5 ל׳';
         document.getElementById('tracker-water-cups').textContent = cups + ' כוסות';
         document.getElementById('tracker-water-bar').style.width = Math.min(100, (cups / meta.waterGoalCups) * 100) + '%';
-        checkWaterAlert(pid, pdata, tKey, meta, cups);
+        if (viewingToday) {
+          checkWaterAlert(pid, pdata, tKey, meta, cups);
+        } else {
+          document.getElementById('water-alert').classList.add('hidden');
+        }
 
         // 3. Sleep Tracker
-        const slept = !!pdata.sleep[tKey];
+        const slept = !!pdata.sleep[selKey];
         const sleepBadge = document.getElementById('tracker-sleep-badge');
         const sleepBtn = document.getElementById('btn-toggle-sleep');
         if (slept) {
@@ -1283,24 +1416,10 @@
           wfhCard.classList.add('hidden');
         }
 
-        // 7-Day Selector Strip (shows the actual calendar date of this week, so it's
-        // clear each button is a specific day and its check-marks reset the following week)
-        const weekSunday = new Date();
-        weekSunday.setDate(weekSunday.getDate() - todayDayId);
-        document.getElementById('day-strip').innerHTML = DAYS.map(function (d) {
-          const selected = d.id === state.selectedDay;
-          const isToday = d.id === todayDayId;
-          const off = isOfficeDay(pid, d.id);
-          const dOfDate = new Date(weekSunday);
-          dOfDate.setDate(weekSunday.getDate() + d.id);
-          const dateLabel = String(dOfDate.getDate()).padStart(2, '0') + '.' + String(dOfDate.getMonth() + 1).padStart(2, '0');
-          return '<button type="button" data-day="' + d.id + '" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-xs font-bold transition ' +
-            (selected ? 'btn-accent border-transparent shadow-sm' : (isToday ? 'bg-accent-soft text-accent border-accent-soft' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100')) +
-            '"><span>' + d.short + '</span><span class="text-[9px] mt-0.5 font-semibold tabular-nums ' + (selected ? 'text-white/85' : 'opacity-70') + '">' + dateLabel + '</span><span class="text-[10px] mt-0.5">' + (off ? '🏢' : '🏠') + '</span></button>';
-        }).join('');
+        // 7-Day Selector Strip now rendered by renderDaySelectorStrip() (shared with Workouts tab).
 
         // Office Reminder & Diet Summary
-        const selOffice = isOfficeDay(pid, state.selectedDay);
+        const selOffice = isOfficeDay(pid, selDayOfWeek);
         const officeBanner = document.getElementById('office-banner');
         if (selOffice) {
           officeBanner.classList.remove('hidden');
@@ -1310,16 +1429,15 @@
         } else {
           officeBanner.classList.add('hidden');
         }
-        // Selected Day Timeline
-        const items = buildSchedule(pid, state.selectedDay);
-        const viewingToday = state.selectedDay === todayDayId;
-        const checks = viewingToday ? todayChecks : {};
+        // Selected Day Timeline — reflects the real historical dailyChecks of the selected
+        // date; editing (clicking a row) is only enabled when viewing real "today".
+        const checks = selChecks;
         const doneCount = items.filter(function (it) { return !!checks[it.id]; }).length;
 
-        document.getElementById('timeline-heading').textContent = DAYS[state.selectedDay].name + ' — ' + (selOffice ? 'יום משרד 🏢' : 'יום בית 🏠');
+        document.getElementById('timeline-heading').textContent = DAYS[selDayOfWeek].name + ' — ' + (selOffice ? 'יום משרד 🏢' : 'יום בית 🏠');
         document.getElementById('timeline-sub').textContent = viewingToday
           ? 'לחץ על כל שורה כדי לסמן V ולעדכן את מד החלבון'
-          : 'תצוגת תכנון מראש (הסימונים פעילים ליום הנוכחי)';
+          : 'תצוגת היסטוריה/תכנון בלבד — לסימון V יש לחזור ליום הנוכחי';
         document.getElementById('timeline-progress').textContent = doneCount + '/' + items.length;
 
         document.getElementById('timeline-list').innerHTML = items.map(function (it) {
@@ -1344,8 +1462,8 @@
           }
           const checked = !!checks[it.id];
           let desc = it.desc;
-          if (it.id === 'walk' && pdata.walkLog && pdata.walkLog[tKey] && (pdata.walkLog[tKey].km || pdata.walkLog[tKey].minutes || pdata.walkLog[tKey].calories)) {
-            const wl = pdata.walkLog[tKey];
+          if (it.id === 'walk' && pdata.walkLog && pdata.walkLog[selKey] && (pdata.walkLog[selKey].km || pdata.walkLog[selKey].minutes || pdata.walkLog[selKey].calories)) {
+            const wl = pdata.walkLog[selKey];
             desc += ' • תועד: ' + (wl.km || 0) + ' ק״מ, ' + (wl.minutes || 0) + ' דק׳' + (wl.calories ? ', ' + wl.calories + ' קלוריות' : '');
           }
           return '<div ' + (viewingToday ? 'data-daily-item="' + it.id + '"' : '') + ' class="flex items-start gap-3 p-3 rounded-2xl border transition ' +
@@ -1368,80 +1486,124 @@
       function renderWorkoutsTab() {
         const pdata = curProfile();
         const tKey = todayISO();
+        const selKey = selectedDateISO();
+        const viewingToday = selKey === tKey;
+        const selDayOfWeek = selectedDayOfWeek();
+        const isTrainingDay = Object.prototype.hasOwnProperty.call(EXERCISE_PROGRAMS, selDayOfWeek);
+
+        renderDaySelectorStrip();
 
         document.getElementById('shiri-walk-tip').classList.toggle('hidden', state.activeProfile !== 'shiri');
 
-        // Walk done button
-        const walked = !!pdata.walkDone[tKey];
-        const walkBtn = document.getElementById('btn-walk-done');
-        walkBtn.textContent = walked ? '✅ בוצע היום' : '⬜ בוצע היום';
-        walkBtn.className = walked
-          ? 'px-3 py-1 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 transition'
-          : 'px-3 py-1 rounded-xl text-xs font-bold border bg-slate-100 text-slate-700 border-slate-200 hover:bg-emerald-50 transition';
-
-        // Pre-fill today's walk-log inputs from saved data (if any)
-        const walkLog = pdata.walkLog[tKey];
-        const kmInput = document.getElementById('walk-km-input');
-        const minInput = document.getElementById('walk-min-input');
-        const calInput = document.getElementById('walk-cal-input');
-        if (document.activeElement !== kmInput) kmInput.value = walkLog && walkLog.km ? walkLog.km : '';
-        if (document.activeElement !== minInput) minInput.value = walkLog && walkLog.minutes ? walkLog.minutes : '';
-        if (document.activeElement !== calInput) calInput.value = walkLog && walkLog.calories ? walkLog.calories : '';
-        const savedNote = document.getElementById('walk-log-saved');
-        if (walkLog && (walkLog.km || walkLog.minutes || walkLog.calories)) {
-          savedNote.classList.remove('hidden');
-          savedNote.textContent = '✅ נשמר: ' + (walkLog.km ? walkLog.km + ' ק״מ · ' : '') + (walkLog.minutes ? walkLog.minutes + ' דק׳ · ' : '') + (walkLog.calories ? walkLog.calories + ' קק״ל' : '');
-        } else {
-          savedNote.classList.add('hidden');
+        const historyNote = document.getElementById('workouts-history-note');
+        historyNote.classList.toggle('hidden', viewingToday);
+        if (!viewingToday) {
+          historyNote.textContent = '📅 צופה בהיסטוריה של ' + DAYS[selDayOfWeek].name + ' (' + formatHebDate(selKey) + ') — תצוגה בלבד. לעדכון יש לחזור ליום הנוכחי.';
         }
 
-        // Warmup checklist (resets automatically each new day)
-        const todayWarmup = pdata.warmup[tKey] || {};
-        document.getElementById('warmup-list').innerHTML = WARMUP_ITEMS.map(function (w) {
-          const done = !!todayWarmup[w.id];
-          return '<button type="button" data-warmup="' + w.id + '" class="flex items-center gap-2 p-2.5 rounded-xl border text-right text-xs font-semibold transition ' +
-            (done ? 'bg-emerald-100 border-emerald-400 text-emerald-950 line-through' : 'bg-white border-amber-200 text-slate-800 hover:bg-amber-100/50') + '">' +
-            '<span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ' + (done ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900') + '">' + (done ? '✓' : '') + '</span>' +
-            '<span>' + w.text + '</span></button>';
-        }).join('');
+        // Walk done button — reads the selected day's real data; only editable for real "today".
+        const walked = !!pdata.walkDone[selKey];
+        const walkBtn = document.getElementById('btn-walk-done');
+        walkBtn.textContent = walked ? '✅ בוצע' + (viewingToday ? ' היום' : '') : '⬜ לא בוצע';
+        walkBtn.disabled = !viewingToday;
+        walkBtn.className = (walked
+          ? 'px-3 py-1 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 transition'
+          : 'px-3 py-1 rounded-xl text-xs font-bold border bg-slate-100 text-slate-700 border-slate-200 hover:bg-emerald-50 transition') +
+          (viewingToday ? '' : ' opacity-60 pointer-events-none');
 
-        // 5 Exercises with SVGs & 3 sets (varies by day of week; resets automatically each new day)
-        const todaySets = pdata.sets[tKey] || {};
-        const todaysExercises = getExercisesForDay(new Date().getDay());
-        document.getElementById('exercises-list').innerHTML = todaysExercises.map(function (ex) {
-          let doneSets = 0;
-          let setsHtml = '';
-          for (let s = 1; s <= 3; s++) {
-            const key = ex.id + '-' + s;
-            const ok = !!todaySets[key];
-            if (ok) doneSets++;
-            setsHtml += '<button type="button" data-set="' + key + '" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ' +
-              (ok ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100') + '">' +
-              (ok ? '✓ ' : '') + 'סט ' + s + '</button>';
+        const walkLog = pdata.walkLog[selKey];
+        const walkEditSection = document.getElementById('walk-edit-section');
+        const walkReadonly = document.getElementById('walk-readonly-summary');
+        if (viewingToday) {
+          walkEditSection.classList.remove('hidden');
+          walkReadonly.classList.add('hidden');
+
+          // Pre-fill today's walk-log inputs from saved data (if any)
+          const kmInput = document.getElementById('walk-km-input');
+          const minInput = document.getElementById('walk-min-input');
+          const calInput = document.getElementById('walk-cal-input');
+          if (document.activeElement !== kmInput) kmInput.value = walkLog && walkLog.km ? walkLog.km : '';
+          if (document.activeElement !== minInput) minInput.value = walkLog && walkLog.minutes ? walkLog.minutes : '';
+          if (document.activeElement !== calInput) calInput.value = walkLog && walkLog.calories ? walkLog.calories : '';
+          const savedNote = document.getElementById('walk-log-saved');
+          if (walkLog && (walkLog.km || walkLog.minutes || walkLog.calories)) {
+            savedNote.classList.remove('hidden');
+            savedNote.textContent = '✅ נשמר: ' + (walkLog.km ? walkLog.km + ' ק״מ · ' : '') + (walkLog.minutes ? walkLog.minutes + ' דק׳ · ' : '') + (walkLog.calories ? walkLog.calories + ' קק״ל' : '');
+          } else {
+            savedNote.classList.add('hidden');
           }
-          const allOk = doneSets === 3;
-          // Inline quick-start timer buttons so there's no need to scroll back up to the shared
-          // countdown card: plank gets its own duration presets, the rep-based exercises get a
-          // between-sets rest timer.
-          const timerBtnsHtml = ex.id === 'plank'
-            ? '<button type="button" data-timer="30" data-timer-label="פלאנק (30 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 30״</button>' +
-              '<button type="button" data-timer="45" data-timer-label="פלאנק (45 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 45״</button>' +
-              '<button type="button" data-timer="60" data-timer-label="פלאנק (60 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 60״</button>'
-            : '<button type="button" data-timer="60" data-timer-label="מנוחה בין סטים (60 שנ׳)" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-bold">⏱️ מנוחה 60״</button>' +
-              '<button type="button" data-timer="90" data-timer-label="מנוחה בין סטים (90 שנ׳)" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-[11px] font-bold">⏱️ מנוחה 90״</button>';
-          return '<div class="p-3.5 rounded-2xl border transition ' + (allOk ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white') + '">' +
-            '<div class="flex flex-col sm:flex-row gap-3">' +
-            '<div class="w-full sm:w-40 h-28 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0">' + EXERCISE_SVGS[ex.id] + '</div>' +
-            '<div class="flex-1 min-w-0">' +
-            '<div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">' +
-            '<h4 class="font-bold text-sm sm:text-base text-slate-900">' + ex.name + '</h4>' +
-            '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-soft text-accent">' + ex.target + '</span>' +
-            '</div>' +
-            '<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2 mb-2.5 leading-relaxed"><strong>' + ex.tempo + ':</strong> ' + ex.tip + '</p>' +
-            '<div class="flex flex-wrap gap-2 mb-2">' + setsHtml + '</div>' +
-            '<div class="flex flex-wrap gap-1.5">' + timerBtnsHtml + '</div>' +
-            '</div></div></div>';
-        }).join('');
+        } else {
+          walkEditSection.classList.add('hidden');
+          walkReadonly.classList.remove('hidden');
+          walkReadonly.textContent = (walkLog && (walkLog.km || walkLog.minutes || walkLog.calories))
+            ? '📊 תועד: ' + (walkLog.km || 0) + ' ק״מ · ' + (walkLog.minutes || 0) + ' דק׳' + (walkLog.calories ? ' · ' + walkLog.calories + ' קק״ל' : '')
+            : '— אין נתוני הליכה מתועדים ליום זה —';
+        }
+
+        // Rest-day handling: the 3-per-week strength program only runs on its scheduled days —
+        // hide the warmup/exercise cards (and show a friendly note) on the other 4 days.
+        document.getElementById('strength-training-section').classList.toggle('hidden', !isTrainingDay);
+        const restNote = document.getElementById('rest-day-note');
+        restNote.classList.toggle('hidden', isTrainingDay);
+        if (!isTrainingDay) {
+          restNote.textContent = '💤 אין היום אימון קליסטניקס לפי התוכנית — רק הליכה יומית. אימוני הכוח הבאים הם בימים א׳, ג׳ ו-ה׳.';
+        }
+
+        if (isTrainingDay) {
+          // Warmup checklist — reads the selected day's real historical data; set/warmup toggle
+          // buttons and the reset/timer actions are only interactive for real "today".
+          const selWarmup = pdata.warmup[selKey] || {};
+          document.getElementById('warmup-list').innerHTML = WARMUP_ITEMS.map(function (w) {
+            const done = !!selWarmup[w.id];
+            return '<button type="button" ' + (viewingToday ? 'data-warmup="' + w.id + '"' : 'disabled') + ' class="flex items-center gap-2 p-2.5 rounded-xl border text-right text-xs font-semibold transition ' +
+              (done ? 'bg-emerald-100 border-emerald-400 text-emerald-950 line-through' : 'bg-white border-amber-200 text-slate-800 hover:bg-amber-100/50') +
+              (viewingToday ? '' : ' opacity-70 pointer-events-none') + '">' +
+              '<span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ' + (done ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-900') + '">' + (done ? '✓' : '') + '</span>' +
+              '<span>' + w.text + '</span></button>';
+          }).join('');
+          document.getElementById('warmup-header-actions').classList.toggle('hidden', !viewingToday);
+
+          // 5 Exercises with SVGs & 3 sets — program varies by day of week; data is read from
+          // the selected day's real historical sets, editable only for real "today".
+          const selSets = pdata.sets[selKey] || {};
+          const selExercises = getExercisesForDay(selDayOfWeek);
+          document.getElementById('btn-reset-sets').classList.toggle('hidden', !viewingToday);
+          document.getElementById('exercises-list').innerHTML = selExercises.map(function (ex) {
+            let doneSets = 0;
+            let setsHtml = '';
+            for (let s = 1; s <= 3; s++) {
+              const key = ex.id + '-' + s;
+              const ok = !!selSets[key];
+              if (ok) doneSets++;
+              setsHtml += '<button type="button" ' + (viewingToday ? 'data-set="' + key + '"' : 'disabled') + ' class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ' +
+                (ok ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100') +
+                (viewingToday ? '' : ' opacity-70 pointer-events-none') + '">' +
+                (ok ? '✓ ' : '') + 'סט ' + s + '</button>';
+            }
+            const allOk = doneSets === 3;
+            // Inline quick-start timer buttons so there's no need to scroll back up to the shared
+            // countdown card: plank gets its own duration presets, the rep-based exercises get a
+            // between-sets rest timer. Timers only make sense while actually training "today".
+            const timerBtnsHtml = !viewingToday ? '' : (ex.id === 'plank'
+              ? '<button type="button" data-timer="30" data-timer-label="פלאנק (30 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 30״</button>' +
+                '<button type="button" data-timer="45" data-timer-label="פלאנק (45 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 45״</button>' +
+                '<button type="button" data-timer="60" data-timer-label="פלאנק (60 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 60״</button>'
+              : '<button type="button" data-timer="60" data-timer-label="מנוחה בין סטים (60 שנ׳)" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-bold">⏱️ מנוחה 60״</button>' +
+                '<button type="button" data-timer="90" data-timer-label="מנוחה בין סטים (90 שנ׳)" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-[11px] font-bold">⏱️ מנוחה 90״</button>');
+            return '<div class="p-3.5 rounded-2xl border transition ' + (allOk ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white') + '">' +
+              '<div class="flex flex-col sm:flex-row gap-3">' +
+              '<div class="w-full sm:w-40 h-28 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0">' + EXERCISE_SVGS[ex.id] + '</div>' +
+              '<div class="flex-1 min-w-0">' +
+              '<div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">' +
+              '<h4 class="font-bold text-sm sm:text-base text-slate-900">' + ex.name + '</h4>' +
+              '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-soft text-accent">' + ex.target + '</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2 mb-2.5 leading-relaxed"><strong>' + ex.tempo + ':</strong> ' + ex.tip + '</p>' +
+              '<div class="flex flex-wrap gap-2 mb-2">' + setsHtml + '</div>' +
+              '<div class="flex flex-wrap gap-1.5">' + timerBtnsHtml + '</div>' +
+              '</div></div></div>';
+          }).join('');
+        }
       }
 
       function ownerBadge(owner) {
@@ -1806,12 +1968,13 @@
           return;
         }
 
-        // Day selector
-        const dayBtn = e.target.closest('[data-day]');
+        // Day selector (now a specific date, so history across any week can be browsed)
+        const dayBtn = e.target.closest('[data-date]');
         if (dayBtn) {
-          state.selectedDay = parseInt(dayBtn.getAttribute('data-day'), 10);
+          state.selectedDate = dayBtn.getAttribute('data-date');
           persist();
           renderTodayTab();
+          renderWorkoutsTab();
           return;
         }
 
@@ -1957,9 +2120,32 @@
         const pdata = curProfile();
 
         if (action === 'select-today') {
-          state.selectedDay = new Date().getDay();
+          state.selectedDate = todayISO();
           persist();
           renderTodayTab();
+          renderWorkoutsTab();
+        } else if (action === 'week-prev') {
+          const d = dateFromISO(selectedDateISO());
+          d.setDate(d.getDate() - 7);
+          state.selectedDate = isoFromDate(d);
+          persist();
+          renderTodayTab();
+          renderWorkoutsTab();
+        } else if (action === 'week-next') {
+          const d = dateFromISO(selectedDateISO());
+          d.setDate(d.getDate() + 7);
+          state.selectedDate = isoFromDate(d);
+          persist();
+          renderTodayTab();
+          renderWorkoutsTab();
+        } else if (action === 'pick-date') {
+          const picker = document.getElementById('day-strip-date-picker');
+          if (picker.showPicker) {
+            try { picker.showPicker(); } catch (e) { picker.focus(); picker.click(); }
+          } else {
+            picker.focus();
+            picker.click();
+          }
         } else if (action === 'protein-add') {
           pdata.manualProtein[tKey] = (pdata.manualProtein[tKey] || 0) + 10;
           persist();
@@ -2148,6 +2334,15 @@
             showShareMsg('שגיאה בהעתקה — נסה להוריד את הדוח.');
           }
         }
+      });
+
+      // Jump straight to any date (any week/month) via the native date-picker input.
+      document.getElementById('day-strip-date-picker').addEventListener('change', function (e) {
+        if (!e.target.value) return;
+        state.selectedDate = e.target.value;
+        persist();
+        renderTodayTab();
+        renderWorkoutsTab();
       });
 
       // Form submissions
