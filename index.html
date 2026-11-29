@@ -542,6 +542,18 @@
           <span>📋</span><span>העתק קוד HTML</span>
         </button>
       </div>
+      <div class="mt-4 pt-4 border-t border-slate-200">
+        <h4 class="font-display text-sm font-bold text-slate-900 mb-1">📊 ייצוא דוח מעקב (לבדיקה ע״י מישהו אחר)</h4>
+        <p id="export-report-who" class="text-xs text-slate-600 leading-relaxed mb-3"></p>
+        <div class="space-y-2.5">
+          <button type="button" data-action="download-report" class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+            <span>📥</span><span>הורד דוח כקובץ טקסט</span>
+          </button>
+          <button type="button" data-action="copy-report" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+            <span>📋</span><span>העתק דוח כטקסט</span>
+          </button>
+        </div>
+      </div>
       <div id="share-msg" class="hidden mt-3 text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3"></div>
     </div>
   </div>
@@ -1602,6 +1614,83 @@
         return '<!DOCTYPE html>\n' + clone.outerHTML;
       }
 
+      // Builds a plain-text progress report (food + training + status) for one profile,
+      // meant to be shared with a dietitian/trainer/doctor for review.
+      function buildDataReportText(pid) {
+        const meta = PROFILES[pid];
+        const pdata = state.profiles[pid];
+        const lines = [];
+        lines.push('דוח מעקב — ' + meta.name);
+        lines.push('הופק בתאריך: ' + formatHebDate(todayISO()) + ' בשעה ' + new Date().toTimeString().slice(0, 5));
+        lines.push('='.repeat(40));
+
+        // --- Weight ---
+        const weights = pdata.weights && pdata.weights.length ? pdata.weights : [{ date: todayISO(), value: meta.startWeight }];
+        const latest = weights[weights.length - 1].value;
+        lines.push('');
+        lines.push('⚖️ משקל');
+        lines.push('התחלה: ' + meta.startWeight + ' ק״ג • יעד: ' + meta.goalWeight + ' ק״ג • נוכחי: ' + latest.toFixed(1) + ' ק״ג');
+        weights.forEach(function (w) {
+          lines.push('  ' + formatHebDate(w.date) + ': ' + w.value.toFixed(1) + ' ק״ג');
+        });
+
+        // --- Blood tests ---
+        const tests = pid === 'shiri' ? BLOOD_TESTS_BASE.concat(BLOOD_TESTS_SHIRI) : BLOOD_TESTS_BASE;
+        const bloodDone = tests.filter(function (bt) { return pdata.blood[bt.id]; });
+        lines.push('');
+        lines.push('🩺 בדיקות דם: ' + bloodDone.length + '/' + tests.length + ' בוצעו');
+        bloodDone.forEach(function (bt) { lines.push('  ✔ ' + bt.text); });
+
+        // --- Daily log ---
+        const dateSet = {};
+        ['dailyChecks', 'water', 'manualProtein', 'sleep', 'walkDone', 'warmup', 'sets'].forEach(function (f) {
+          Object.keys(pdata[f] || {}).forEach(function (d) { dateSet[d] = true; });
+        });
+        const dates = Object.keys(dateSet).sort();
+        lines.push('');
+        lines.push('📅 יומן יומי (' + dates.length + ' ימים עם נתונים)');
+        if (!dates.length) {
+          lines.push('  (עדיין אין נתונים יומיים מתועדים)');
+        }
+        let proteinSum = 0, proteinDays = 0, waterSum = 0, waterDays = 0;
+        dates.forEach(function (date) {
+          const parts = date.split('-').map(Number);
+          const dow = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+          const schedule = buildSchedule(pid, dow);
+          const checks = pdata.dailyChecks[date] || {};
+          let mealProtein = 0;
+          lines.push('');
+          lines.push('--- ' + DAYS[dow].name + ' ' + formatHebDate(date) + ' ---');
+          lines.push('🍽️ ארוחות ופעילויות:');
+          schedule.forEach(function (item) {
+            const done = !!checks[item.id];
+            if (done && item.protein) mealProtein += item.protein;
+            lines.push('  ' + (done ? '✔' : '✗') + ' ' + item.icon + ' ' + item.title + (item.protein ? ' (~' + item.protein + ' ג׳ חלבון)' : ''));
+          });
+          const manualP = pdata.manualProtein[date] || 0;
+          const totalP = mealProtein + manualP;
+          proteinSum += totalP; proteinDays++;
+          lines.push('  🥩 סה״כ חלבון: ' + totalP + ' / ' + meta.proteinGoal + ' ג׳' + (manualP ? ' (כולל ' + manualP + ' ג׳ ידני)' : ''));
+          const cups = pdata.water[date] || 0;
+          waterSum += cups; waterDays++;
+          lines.push('  💧 מים: ' + cups + ' כוסות (' + (cups * 0.25).toFixed(2) + ' ל׳) מתוך יעד ' + meta.waterGoalCups + ' כוסות');
+          lines.push('  😴 שינה 7+ שעות: ' + (pdata.sleep[date] ? 'כן' : 'לא סומן'));
+          lines.push('  🚶 הליכה יומית (סטופר): ' + (pdata.walkDone[date] ? 'בוצע' : 'לא סומן'));
+          const warmupDone = Object.keys(pdata.warmup[date] || {}).filter(function (k) { return pdata.warmup[date][k]; }).length;
+          const setsDone = Object.keys(pdata.sets[date] || {}).filter(function (k) { return pdata.sets[date][k]; }).length;
+          lines.push('  💪 אימון כוח: חימום ' + warmupDone + '/' + WARMUP_ITEMS.length + ' • סטים ' + setsDone + '/' + (EXERCISES.length * 3));
+        });
+
+        if (proteinDays) {
+          lines.push('');
+          lines.push('📈 ממוצעים לאורך התקופה');
+          lines.push('  חלבון ממוצע ליום: ' + Math.round(proteinSum / proteinDays) + ' / ' + meta.proteinGoal + ' ג׳');
+          lines.push('  מים ממוצעים ליום: ' + (waterSum / waterDays).toFixed(1) + ' / ' + meta.waterGoalCups + ' כוסות');
+        }
+
+        return lines.join('\n');
+      }
+
       function showShareMsg(txt) {
         const el = document.getElementById('share-msg');
         el.textContent = txt;
@@ -1877,6 +1966,8 @@
           renderGroceryTab();
         } else if (action === 'open-share') {
           document.getElementById('share-msg').classList.add('hidden');
+          document.getElementById('export-report-who').textContent =
+            'הדוח יכלול את הנתונים של "' + PROFILES[state.activeProfile].name + '" (הפרופיל הפעיל כרגע) — מעבר בין "שלי"/"שירי" למעלה משנה את מי מייצאים.';
           document.getElementById('share-modal').classList.remove('hidden');
         } else if (action === 'close-share') {
           document.getElementById('share-modal').classList.add('hidden');
@@ -1910,6 +2001,36 @@
             showShareMsg('✅ הקוד הועתק! אפשר להדביק ולשמור כקובץ .html');
           } catch (err) {
             showShareMsg('שגיאה בהעתקה — נסה להוריד את הקובץ.');
+          }
+        } else if (action === 'download-report') {
+          try {
+            const pid = state.activeProfile;
+            const blob = new Blob([buildDataReportText(pid)], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'דוח_מעקב_' + PROFILES[pid].name.replace(/\s+/g, '_') + '_' + todayISO() + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showShareMsg('✅ הדוח ירד בהצלחה!');
+          } catch (err) {
+            showShareMsg('לא ניתן להוריד ישירות — לחץ על "העתק דוח כטקסט".');
+          }
+        } else if (action === 'copy-report') {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = buildDataReportText(state.activeProfile);
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showShareMsg('✅ הדוח הועתק! אפשר להדביק בוואטסאפ/מייל.');
+          } catch (err) {
+            showShareMsg('שגיאה בהעתקה — נסה להוריד את הדוח.');
           }
         }
       });
