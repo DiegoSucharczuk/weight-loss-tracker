@@ -367,10 +367,11 @@
         <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-950">
           <strong>🧴 כלל בישול זוגי:</strong> את כל הירקות הצלויים והתוספות המשותפות מכינים עם <strong>תרסיס קנולה בלבד</strong> (בלי שמן זית) כדי שיתאימו גם לשירי.
         </div>
-        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">💑 משותף לזוג</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">👨 שלי</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-purple-900">👩 שירי (מאוזן סוכרת)</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-pfilter="all" class="pfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white">הכל</button>
+          <button type="button" data-pfilter="shared" class="pfilter-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">💑 משותף לזוג</button>
+          <button type="button" data-pfilter="me" class="pfilter-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900">👨 שלי</button>
+          <button type="button" data-pfilter="shiri" class="pfilter-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-fuchsia-100 text-purple-900">👩 שירי (מאוזן סוכרת)</button>
         </div>
       </div>
 
@@ -815,6 +816,7 @@
         selectedDay: new Date().getDay(),
         shiriWfhDay: 3, // Wednesday default
         groceryFilter: 'all',
+        prepFilter: 'all',
         profiles: {
           me: {
             dailyChecks: {},
@@ -848,6 +850,7 @@
       if (!state.profiles || !state.profiles.me || !state.profiles.shiri) {
         state.profiles = JSON.parse(JSON.stringify(INITIAL_STATE.profiles));
       }
+      if (!state.prepFilter) state.prepFilter = 'all';
 
       function persist() {
         saveStore(STORE_KEY, state);
@@ -1253,9 +1256,31 @@
       }
 
       function renderPrepTab() {
+        document.querySelectorAll('.pfilter-btn').forEach(function (btn) {
+          const f = btn.getAttribute('data-pfilter');
+          const active = f === state.prepFilter;
+          const ringCls = active ? ' ring-2 ring-offset-1 ring-slate-900' : '';
+          if (f === 'all') {
+            btn.className = 'pfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ' +
+              (active ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-700') + ringCls;
+          } else if (f === 'shared') {
+            btn.className = 'pfilter-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold transition bg-emerald-100 text-emerald-900' + ringCls;
+          } else if (f === 'me') {
+            btn.className = 'pfilter-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold transition bg-sky-100 text-sky-900' + ringCls;
+          } else if (f === 'shiri') {
+            btn.className = 'pfilter-btn px-2.5 py-0.5 rounded-full text-[11px] font-bold transition bg-fuchsia-100 text-purple-900' + ringCls;
+          }
+        });
+
         document.getElementById('prep-rounds-list').innerHTML = PREP_ROUNDS.map(function (r) {
-          const tasksHtml = r.tasks.map(function (t, idx) {
-            const key = r.id + '-' + idx;
+          const visibleTasks = r.tasks
+            .map(function (t, idx) { return { t: t, idx: idx }; })
+            .filter(function (entry) { return state.prepFilter === 'all' || entry.t.owner === state.prepFilter; });
+          if (!visibleTasks.length) return null;
+
+          const tasksHtml = visibleTasks.map(function (entry) {
+            const t = entry.t;
+            const key = r.id + '-' + entry.idx;
             const done = !!state.prepChecks[key];
             return '<button type="button" data-prep="' + key + '" class="w-full flex items-start gap-2.5 p-2.5 rounded-xl border text-right text-xs sm:text-sm transition ' +
               (done ? 'bg-emerald-50 border-emerald-300 text-slate-400 line-through' : 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100') + '">' +
@@ -1268,7 +1293,7 @@
             '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-accent-soft text-accent">' + r.when + '</span>' +
             '<span class="text-xs font-bold text-slate-600">' + r.forDays + '</span>' +
             '</div><div class="space-y-2">' + tasksHtml + '</div></div>';
-        }).join('');
+        }).filter(function (html) { return !!html; }).join('');
       }
 
       function renderGroceryTab() {
@@ -1575,6 +1600,15 @@
           state.groceryFilter = gfilterBtn.getAttribute('data-gfilter');
           persist();
           renderGroceryTab();
+          return;
+        }
+
+        // Prep tab owner filter (tap "שלי"/"שירי"/"משותף" to show only that owner's tasks)
+        const pfilterBtn = e.target.closest('[data-pfilter]');
+        if (pfilterBtn) {
+          state.prepFilter = pfilterBtn.getAttribute('data-pfilter');
+          persist();
+          renderPrepTab();
           return;
         }
 
