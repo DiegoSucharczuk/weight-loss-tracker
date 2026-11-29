@@ -1987,7 +1987,7 @@
             } else if (Notification.permission === 'granted') {
               state.waterNotifyEnabled = true;
             } else if (Notification.permission === 'denied') {
-              alert('ההתראות חסומות בהגדרות הדפדפן/הטלפון עבור האתר הזה. אפשר לאפשר אותן בהגדרות ואז לנסות שוב.');
+              alert('ההתראות חסומות בדפדפן עבור האתר הזה (כנראה נדחו בעבר).\n\nבכרום: לחץ על סמל המנעול/המידע ליד כתובת האתר ← "הגדרות אתר" ← שנה "התראות" ל-"אפשר" ← רענן את הדף ונסה שוב.\n\nבמק: ודא גם שב-System Settings ← Notifications ← Google Chrome ההתראות מופעלות, ושאין מצב "נא לא להפריע/Focus" פעיל — אחרת ההתראה תישלח אך לא תוצג.');
             } else {
               Notification.requestPermission().then(function (perm) {
                 if (perm === 'granted') {
