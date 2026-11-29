@@ -201,6 +201,8 @@
             <span id="tracker-water-cups" class="text-[11px] font-bold text-slate-600">0 כוסות</span>
             <button type="button" data-action="water-plus" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold">+250 מ״ל</button>
           </div>
+          <div id="water-alert" class="hidden mt-2 text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1.5"></div>
+          <button type="button" id="btn-water-notify-toggle" data-action="water-notify-toggle" class="mt-1.5 w-full text-[10px] font-bold text-slate-500 hover:text-sky-700 text-center">🔔 הפעלת התראת דפדפן כשלא שותים מספיק</button>
         </div>
 
         <!-- Sleep & Cortisol Tracker -->
@@ -688,6 +690,13 @@
         }
       };
 
+      // Checkpoints used to warn if water intake is lagging behind by a certain hour of the day.
+      const WATER_CHECKPOINTS = [
+        { hour: 12, pct: 0.35 },
+        { hour: 15, pct: 0.6 },
+        { hour: 18, pct: 0.85 }
+      ];
+
       const WARMUP_ITEMS = [
         { id: 'w1', text: 'סיבובי כתפיים אחורה וקדימה (20 סיבובים)' },
         { id: 'w2', text: 'סיבובי אגן וצוואר עדינים (10 לכל צד)' },
@@ -718,8 +727,8 @@
           forDays: 'לראשון ושני',
           tasks: [
             { owner: 'shared', text: 'תבנית ברוקולי, כרובית וקישואים צלויים בתרסיס קנולה בלבד' },
-            { owner: 'me', text: '180 ג׳ חזה עוף בפפריקה + 170 ג׳ קציצות בקר, אורז, תפו״א אפוי ואנטיפסטי גמבות (ליומיים שלי)' },
-            { owner: 'shiri', text: 'פטריות צלויות בקנולה + קערת גרגירי חומוס ובולגרית לראשון + חצי בטטה אפויה וברוקולי לשני (להוסיף טונה בבוקר)' }
+            { owner: 'me', text: 'ליום א׳ (ראשון): 180 ג׳ חזה עוף בפפריקה + כוס אורז מבושל. ליום ב׳ (שני): 170 ג׳ קציצות בקר רזה אפויות + תפו״א בינוני אפוי. לשני הימים: אנטיפסטי גמבות צלוי.' },
+            { owner: 'shiri', text: 'ליום א׳ (ראשון): 90 ג׳ בולגרית 5% + חצי כוס גרגירי חומוס מבושלים + כף טחינה. ליום ב׳ (שני, + טונה בבוקר): חצי בטטה בינונית אפויה + קופסת טונה במים + כף טחינה. לשני הימים: פטריות, כרובית/קישוא/ברוקולי צלויים בקנולה.' }
           ]
         },
         {
@@ -728,8 +737,8 @@
           forDays: 'לשלישי (משרד!) ורביעי',
           tasks: [
             { owner: 'shared', text: 'תבנית ברוקולי, קישואים וגזר צלויים בתרסיס קנולה בלבד' },
-            { owner: 'me', text: '330 ג׳ חזה עוף בגריל וכמון + 170 ג׳ רצועות בקר, פסטה/אורז ואנטיפסטי גמבות (לשלישי במשרד ורביעי)' },
-            { owner: 'shiri', text: 'חצי כוס בורגול מבושל + אדממה חלוטים (לשלישי עם טונה) + חצי כוס אורז בסמטי ופטריות בקנולה (לרביעי)' }
+            { owner: 'me', text: 'ליום ג׳ (משרד): 180 ג׳ חזה עוף בגריל וכמון + כוס פסטה לצהריים, ו-150 ג׳ רצועות חזה עוף (שווארמה) לערב. ליום ד׳: 170 ג׳ רצועות בקר רזה + כוס אורז. לשני הימים: אנטיפסטי גמבות צלוי.' },
+            { owner: 'shiri', text: 'ליום ג׳ (משרד, + טונה בבוקר): חצי כוס בורגול מבושל + חצי כוס אדממה חלוטים + רבע אבוקדו. ליום ד׳: כוס אדממה חלוטים + 80 ג׳ צפתית 5% + כף טחינה + חצי כוס אורז בסמטי. לשני הימים: פטריות/קישואים בקנולה.' }
           ]
         },
         {
@@ -738,8 +747,8 @@
           forDays: 'לחמישי (משרד!) + צהריים קליל לשישי',
           tasks: [
             { owner: 'shared', text: 'תבנית כרובית, קישואים וברוקולי צלויים בתרסיס קנולה בלבד' },
-            { owner: 'me', text: '170 ג׳ קציצות בקר + פתיתים ואנטיפסטי גמבות (למשרד חמישי) + 160 ג׳ חזה עוף לצהריים שישי' },
-            { owner: 'shiri', text: 'חצי כוס גריסי פנינה/בורגול + גרגירי חומוס, פטריות בקנולה ובולגרית (לחמישי במשרד) וטונה לצהריים שישי' }
+            { owner: 'me', text: 'ליום ה׳ (משרד): 170 ג׳ קציצות בקר רזה + כוס פתיתים + אנטיפסטי גמבות. ליום ו׳ (צהריים קליל): 160 ג׳ חזה עוף צרוב (בלי פחמימה).' },
+            { owner: 'shiri', text: 'ליום ה׳ (משרד): 90 ג׳ בולגרית 5% + חצי כוס גרגירי חומוס + חצי כוס גריסי פנינה/בורגול + פטריות בקנולה. ליום ו׳ (צהריים קליל): קופסת טונה במים + כף טחינה (בלי פחמימה).' }
           ]
         }
       ];
@@ -817,11 +826,13 @@
         shiriWfhDay: 3, // Wednesday default
         groceryFilter: 'all',
         prepFilter: 'all',
+        waterNotifyEnabled: false,
         profiles: {
           me: {
             dailyChecks: {},
             manualProtein: {},
             water: {},
+            waterNotified: {},
             sleep: {},
             walkDone: {},
             warmup: {},
@@ -833,6 +844,7 @@
             dailyChecks: {},
             manualProtein: {},
             water: {},
+            waterNotified: {},
             sleep: {},
             walkDone: {},
             warmup: {},
@@ -851,6 +863,9 @@
         state.profiles = JSON.parse(JSON.stringify(INITIAL_STATE.profiles));
       }
       if (!state.prepFilter) state.prepFilter = 'all';
+      if (typeof state.waterNotifyEnabled !== 'boolean') state.waterNotifyEnabled = false;
+      if (!state.profiles.me.waterNotified) state.profiles.me.waterNotified = {};
+      if (!state.profiles.shiri.waterNotified) state.profiles.shiri.waterNotified = {};
 
       function persist() {
         saveStore(STORE_KEY, state);
@@ -1081,6 +1096,55 @@
         }
       }
 
+      // Checks whether water intake is lagging behind the expected pace for the current hour,
+      // shows an in-page banner, and (if enabled) fires a one-time browser notification per checkpoint.
+      function checkWaterAlert(pid, pdata, tKey, meta, cups) {
+        const toggleBtn = document.getElementById('btn-water-notify-toggle');
+        toggleBtn.textContent = state.waterNotifyEnabled
+          ? '🔕 כיבוי התראת דפדפן על שתייה'
+          : '🔔 הפעלת התראת דפדפן כשלא שותים מספיק';
+
+        const now = new Date();
+        const nowHour = now.getHours() + now.getMinutes() / 60;
+        let activeCp = null;
+        WATER_CHECKPOINTS.forEach(function (cp) {
+          if (nowHour >= cp.hour) activeCp = cp;
+        });
+
+        const alertEl = document.getElementById('water-alert');
+        if (!activeCp) {
+          alertEl.classList.add('hidden');
+          return;
+        }
+
+        const neededCups = Math.ceil(meta.waterGoalCups * activeCp.pct);
+        if (cups >= neededCups) {
+          alertEl.classList.add('hidden');
+          return;
+        }
+
+        const missing = neededCups - cups;
+        alertEl.textContent = '⚠️ השעה ' + activeCp.hour + ':00 עברה וכדאי כבר להיות סביב ' + neededCups + ' כוסות — חסרות ' + missing + ' כוסות. זמן למים!';
+        alertEl.classList.remove('hidden');
+
+        // Best-effort real browser notification, once per checkpoint per day. Only fires while
+        // this tab is open (and permission granted) — phone browsers won't deliver it in the
+        // background or once the tab/app is closed, especially on iOS Safari.
+        if (state.waterNotifyEnabled && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          const notifKey = tKey + '-' + activeCp.hour;
+          if (!pdata.waterNotified[notifKey]) {
+            pdata.waterNotified[notifKey] = true;
+            persist();
+            try {
+              new Notification('💧 תזכורת שתייה', {
+                body: 'שתית רק ' + cups + ' כוסות עד השעה ' + activeCp.hour + ':00 — חסרות ' + missing + ' כוסות.',
+                tag: 'water-' + notifKey
+              });
+            } catch (e) { /* ignore — e.g. unsupported context */ }
+          }
+        }
+      }
+
       function renderTodayTab() {
         const pid = state.activeProfile;
         const meta = PROFILES[pid];
@@ -1108,6 +1172,7 @@
         document.getElementById('tracker-water-val').textContent = liters + ' / 2.5 ל׳';
         document.getElementById('tracker-water-cups').textContent = cups + ' כוסות';
         document.getElementById('tracker-water-bar').style.width = Math.min(100, (cups / meta.waterGoalCups) * 100) + '%';
+        checkWaterAlert(pid, pdata, tKey, meta, cups);
 
         // 3. Sleep Tracker
         const slept = !!pdata.sleep[tKey];
@@ -1681,6 +1746,28 @@
           renderTodayTab();
         } else if (action === 'water-minus') {
           pdata.water[tKey] = Math.max(0, (pdata.water[tKey] || 0) - 1);
+          persist();
+          renderTodayTab();
+        } else if (action === 'water-notify-toggle') {
+          if (!state.waterNotifyEnabled) {
+            if (typeof Notification === 'undefined') {
+              alert('הדפדפן הזה לא תומך בהתראות. ההתראה החזותית בעמוד (הבאנר הכתום) עדיין תעבוד.');
+            } else if (Notification.permission === 'granted') {
+              state.waterNotifyEnabled = true;
+            } else if (Notification.permission === 'denied') {
+              alert('ההתראות חסומות בהגדרות הדפדפן/הטלפון עבור האתר הזה. אפשר לאפשר אותן בהגדרות ואז לנסות שוב.');
+            } else {
+              Notification.requestPermission().then(function (perm) {
+                if (perm === 'granted') {
+                  state.waterNotifyEnabled = true;
+                  persist();
+                  renderTodayTab();
+                }
+              });
+            }
+          } else {
+            state.waterNotifyEnabled = false;
+          }
           persist();
           renderTodayTab();
         } else if (action === 'toggle-sleep') {
