@@ -181,6 +181,7 @@
           <div class="flex items-center justify-between gap-1">
             <span class="text-[11px] text-slate-500">מארוחות + ידני</span>
             <div class="flex gap-1">
+              <button type="button" data-action="protein-sub" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">−10 ג׳</button>
               <button type="button" data-action="protein-add" class="px-2.5 py-1 rounded-lg btn-accent text-[11px] font-bold">+10 ג׳</button>
               <button type="button" data-action="protein-reset-manual" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold">↺</button>
             </div>
@@ -489,6 +490,18 @@
     </section>
 
   </main>
+
+  <!-- Floating mini timer bar — mirrors the countdown timer so it stays visible without scrolling up -->
+  <div id="mini-timer-bar" class="hidden fixed inset-x-0 z-30 flex justify-center px-3" style="bottom: calc(4.75rem + env(safe-area-inset-bottom));">
+    <div class="max-w-[680px] w-full bg-slate-900/95 backdrop-blur-md text-white rounded-2xl shadow-lg px-3.5 py-2 flex items-center gap-2.5">
+      <div class="flex-1 min-w-0">
+        <div id="mini-cd-label" class="text-[10px] font-bold text-slate-300 truncate">--</div>
+        <div id="mini-cd-display" class="font-display text-xl font-extrabold tabular-nums leading-none">00:00</div>
+      </div>
+      <button type="button" data-action="cd-pause" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold shrink-0">⏸/▶</button>
+      <button type="button" data-action="cd-reset" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-[11px] font-bold shrink-0">⏹</button>
+    </div>
+  </div>
 
   <!-- ==================== FIXED BOTTOM NAVIGATION BAR (5 TABS) ==================== -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_18px_rgba(15,23,42,0.08)] bottom-nav-safe">
@@ -1062,7 +1075,22 @@
           else if (s > nowMin && !next) next = items[i];
         }
 
-        if (current) {
+        // If an earlier item's time window already passed but it was never checked off (e.g. a
+        // delayed day), surface that one instead of jumping ahead purely by the clock.
+        const tKey = todayISO();
+        const todayChecks = (state.profiles[pid].dailyChecks[tKey]) || {};
+        let overdue = null;
+        for (let i = 0; i < items.length; i++) {
+          if (toMin(items[i].end) < nowMin && !todayChecks[items[i].id]) { overdue = items[i]; break; }
+        }
+
+        if (overdue) {
+          document.getElementById('hero-icon').textContent = overdue.icon;
+          document.getElementById('hero-pill').textContent = '⏰ באיחור';
+          document.getElementById('hero-range').textContent = 'שעה מקורית: ' + overdue.start + '–' + overdue.end;
+          document.getElementById('hero-title').textContent = overdue.title;
+          document.getElementById('hero-desc').textContent = 'עדיין לא סימנת שביצעת את זה — ' + overdue.desc;
+        } else if (current) {
           document.getElementById('hero-icon').textContent = current.icon;
           document.getElementById('hero-pill').textContent = 'עכשיו בלו״ז';
           document.getElementById('hero-range').textContent = current.start + ' – ' + current.end;
@@ -1300,6 +1328,15 @@
               (ok ? '✓ ' : '') + 'סט ' + s + '</button>';
           }
           const allOk = doneSets === 3;
+          // Inline quick-start timer buttons so there's no need to scroll back up to the shared
+          // countdown card: plank gets its own duration presets, the rep-based exercises get a
+          // between-sets rest timer.
+          const timerBtnsHtml = ex.id === 'plank'
+            ? '<button type="button" data-timer="30" data-timer-label="פלאנק (30 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 30״</button>' +
+              '<button type="button" data-timer="45" data-timer-label="פלאנק (45 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 45״</button>' +
+              '<button type="button" data-timer="60" data-timer-label="פלאנק (60 שניות)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">⏱️ 60״</button>'
+            : '<button type="button" data-timer="60" data-timer-label="מנוחה בין סטים (60 שנ׳)" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-bold">⏱️ מנוחה 60״</button>' +
+              '<button type="button" data-timer="90" data-timer-label="מנוחה בין סטים (90 שנ׳)" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-[11px] font-bold">⏱️ מנוחה 90״</button>';
           return '<div class="p-3.5 rounded-2xl border transition ' + (allOk ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white') + '">' +
             '<div class="flex flex-col sm:flex-row gap-3">' +
             '<div class="w-full sm:w-40 h-28 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-center p-1.5 shrink-0">' + EXERCISE_SVGS[ex.id] + '</div>' +
@@ -1309,7 +1346,8 @@
             '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-soft text-accent">' + ex.target + '</span>' +
             '</div>' +
             '<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2 mb-2.5 leading-relaxed"><strong>' + ex.tempo + ':</strong> ' + ex.tip + '</p>' +
-            '<div class="flex flex-wrap gap-2">' + setsHtml + '</div>' +
+            '<div class="flex flex-wrap gap-2 mb-2">' + setsHtml + '</div>' +
+            '<div class="flex flex-wrap gap-1.5">' + timerBtnsHtml + '</div>' +
             '</div></div></div>';
         }).join('');
       }
@@ -1506,6 +1544,7 @@
       let cdSec = 0;
       let cdInterval = null;
       let cdPaused = false;
+      let cdActive = false;
       function playBeep() {
         try {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1527,13 +1566,18 @@
       function updateCountdownDisplay() {
         const m = Math.floor(cdSec / 60);
         const s = cdSec % 60;
-        document.getElementById('cd-display').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        const text = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        document.getElementById('cd-display').textContent = text;
+        document.getElementById('mini-cd-display').textContent = text;
+        document.getElementById('mini-cd-label').textContent = document.getElementById('cd-label').textContent;
+        document.getElementById('mini-timer-bar').classList.toggle('hidden', !cdActive);
       }
 
       function startCountdown(seconds, label) {
         if (cdInterval) clearInterval(cdInterval);
         cdSec = seconds;
         cdPaused = false;
+        cdActive = true;
         document.getElementById('cd-label').textContent = label;
         updateCountdownDisplay();
         cdInterval = setInterval(function () {
@@ -1544,6 +1588,7 @@
             clearInterval(cdInterval);
             cdInterval = null;
             document.getElementById('cd-label').textContent = '✅ ' + label + ' — הסתיים!';
+            updateCountdownDisplay();
             playBeep();
           }
         }, 1000);
@@ -1736,6 +1781,10 @@
           pdata.manualProtein[tKey] = (pdata.manualProtein[tKey] || 0) + 10;
           persist();
           renderTodayTab();
+        } else if (action === 'protein-sub') {
+          pdata.manualProtein[tKey] = Math.max(0, (pdata.manualProtein[tKey] || 0) - 10);
+          persist();
+          renderTodayTab();
         } else if (action === 'protein-reset-manual') {
           pdata.manualProtein[tKey] = 0;
           persist();
@@ -1802,6 +1851,7 @@
           if (cdInterval) { clearInterval(cdInterval); cdInterval = null; }
           cdSec = 0;
           cdPaused = false;
+          cdActive = false;
           document.getElementById('cd-label').textContent = 'בחר זמן להתחלה';
           updateCountdownDisplay();
         } else if (action === 'reset-warmup') {
