@@ -1818,22 +1818,33 @@
           if (!ctx) return;
           // Two detuned oscillators (square + sine) layered together read as a much louder,
           // more "alarm-like" beep than a single quiet sine tone, without actually clipping.
-          const freq = kind === 'end' ? 880 : 660;
-          const dur = kind === 'end' ? 0.9 : 0.22;
-          const peakGain = kind === 'end' ? 0.6 : 0.45;
-          const masterGain = ctx.createGain();
-          masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-          masterGain.gain.exponentialRampToValueAtTime(peakGain, ctx.currentTime + 0.015);
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-          masterGain.connect(ctx.destination);
-          [{ type: 'square', freq: freq }, { type: 'sine', freq: freq * 2 }].forEach(function (o) {
-            const osc = ctx.createOscillator();
-            osc.type = o.type;
-            osc.frequency.setValueAtTime(o.freq, ctx.currentTime);
-            osc.connect(masterGain);
-            osc.start();
-            osc.stop(ctx.currentTime + dur);
-          });
+          const fire = function () {
+            const freq = kind === 'end' ? 880 : 660;
+            const dur = kind === 'end' ? 0.9 : 0.22;
+            const peakGain = kind === 'end' ? 0.6 : 0.45;
+            const now = ctx.currentTime;
+            const masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, now);
+            masterGain.gain.exponentialRampToValueAtTime(peakGain, now + 0.015);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            masterGain.connect(ctx.destination);
+            [{ type: 'square', freq: freq }, { type: 'sine', freq: freq * 2 }].forEach(function (o) {
+              const osc = ctx.createOscillator();
+              osc.type = o.type;
+              osc.frequency.setValueAtTime(o.freq, now);
+              osc.connect(masterGain);
+              osc.start(now);
+              osc.stop(now + dur);
+            });
+          };
+          // Chrome auto-suspends an AudioContext after ~30s of silence to save power — exactly
+          // the gap between pacing beeps — so a beep can silently fail to actually play unless
+          // we explicitly wait for resume() to finish before scheduling the tones.
+          if (ctx.state !== 'running') {
+            ctx.resume().then(fire).catch(function () {});
+          } else {
+            fire();
+          }
         } catch (e) {}
       }
 
@@ -1856,6 +1867,9 @@
         updateCountdownDisplay();
         cdInterval = setInterval(function () {
           if (cdPaused) return;
+          // Keep the shared AudioContext alive every second so it never gets the chance to
+          // auto-suspend from sitting idle between pacing beeps.
+          getAudioCtx();
           cdSec--;
           updateCountdownDisplay();
           if (cdSec <= 0) {
