@@ -551,7 +551,7 @@
 
   <!-- ==================== SHARE / DOWNLOAD MODAL ==================== -->
   <div id="share-modal" data-action="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-display text-lg font-bold text-slate-900">📤 שיתוף והורדת הדף</h3>
         <button type="button" data-action="close-share" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">✕</button>
@@ -606,7 +606,7 @@
 
   <!-- ==================== PASTE-BACKUP MODAL (iOS-friendly, no file hunting) ==================== -->
   <div id="paste-backup-modal" data-action="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-display text-lg font-bold text-slate-900">📥 הדבקת גיבוי מטקסט</h3>
         <button type="button" data-action="close-paste-backup" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">✕</button>
@@ -2383,19 +2383,9 @@
             showShareMsg('לא ניתן להוריד ישירות — לחץ על "העתק קוד HTML".');
           }
         } else if (action === 'copy-html') {
-          try {
-            const ta = document.createElement('textarea');
-            ta.value = getCleanHtml();
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showShareMsg('✅ הקוד הועתק! אפשר להדביק ולשמור כקובץ .html');
-          } catch (err) {
-            showShareMsg('שגיאה בהעתקה — נסה להוריד את הקובץ.');
-          }
+          copyTextToClipboard(getCleanHtml())
+            .then(function () { showShareMsg('✅ הקוד הועתק! אפשר להדביק ולשמור כקובץ .html'); })
+            .catch(function () { showShareMsg('שגיאה בהעתקה — נסה להוריד את הקובץ.'); });
         } else if (action === 'download-report') {
           try {
             const pid = state.activeProfile;
@@ -2413,19 +2403,9 @@
             showShareMsg('לא ניתן להוריד ישירות — לחץ על "העתק דוח כטקסט".');
           }
         } else if (action === 'copy-report') {
-          try {
-            const ta = document.createElement('textarea');
-            ta.value = buildDataReportText(state.activeProfile);
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showShareMsg('✅ הדוח הועתק! אפשר להדביק בוואטסאפ/מייל.');
-          } catch (err) {
-            showShareMsg('שגיאה בהעתקה — נסה להוריד את הדוח.');
-          }
+          copyTextToClipboard(buildDataReportText(state.activeProfile))
+            .then(function () { showShareMsg('✅ הדוח הועתק! אפשר להדביק בוואטסאפ/מייל.'); })
+            .catch(function () { showShareMsg('שגיאה בהעתקה — נסה להוריד את הדוח.'); });
         } else if (action === 'export-data') {
           try {
             const blob = new Blob([buildBackupJson()], { type: 'application/json;charset=utf-8' });
@@ -2442,23 +2422,37 @@
             showShareMsg('שגיאה ביצירת קובץ הגיבוי.');
           }
         } else if (action === 'copy-data') {
-          try {
-            const ta = document.createElement('textarea');
-            ta.value = buildBackupJson();
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showShareMsg('✅ הגיבוי הועתק! עבור לגרסה השנייה ולחץ "📥 הדבקת גיבוי מטקסט".');
-          } catch (err) {
-            showShareMsg('שגיאה בהעתקה — נסה "הורד גיבוי נתונים".');
-          }
+          copyTextToClipboard(buildBackupJson())
+            .then(function () { showShareMsg('✅ הגיבוי הועתק! עבור לגרסה השנייה ולחץ "📥 הדבקת גיבוי מטקסט".'); })
+            .catch(function () { showShareMsg('שגיאה בהעתקה — נסה "הורד גיבוי נתונים".'); });
         } else if (action === 'import-data') {
           document.getElementById('import-data-input').click();
         }
       });
+
+      // Prefers the modern async Clipboard API (works reliably on iOS Safari when
+      // called inside a real click handler); falls back to the legacy hidden-textarea
+      // execCommand trick for older browsers where navigator.clipboard isn't available.
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            ok ? resolve() : reject(new Error('execCommand failed'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
 
       // Builds the full JSON backup payload (shared by download + clipboard-copy).
       function buildBackupJson() {
