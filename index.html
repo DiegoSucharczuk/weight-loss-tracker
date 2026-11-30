@@ -2429,8 +2429,18 @@
               throw new Error('invalid-backup');
             }
             if (!confirm('לשחזר את הנתונים מהקובץ הזה? זה ידרוס את כל הנתונים הנוכחיים במכשיר הזה.')) return;
+            // Merge onto a fresh default shape (not a raw replace) so a backup from an
+            // older app version missing newer fields can't leave the state half-built.
+            const merged = JSON.parse(JSON.stringify(INITIAL_STATE));
+            Object.assign(merged, incoming);
+            merged.profiles = JSON.parse(JSON.stringify(INITIAL_STATE.profiles));
+            ['me', 'shiri'].forEach(function (pid) {
+              if (incoming.profiles && incoming.profiles[pid]) {
+                Object.assign(merged.profiles[pid], incoming.profiles[pid]);
+              }
+            });
             Object.keys(state).forEach(function (k) { delete state[k]; });
-            Object.assign(state, incoming);
+            Object.assign(state, merged);
             persist();
             showShareMsg('✅ הנתונים שוחזרו בהצלחה! טוען מחדש...');
             setTimeout(function () { window.location.reload(); }, 900);
