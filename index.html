@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Keres | התוכנית הזוגית שלנו 53+</title>
+  <!-- PWA: installable Home Screen app (needed for real notifications on iOS) -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Keres" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Heebo & Rubik -->
@@ -570,6 +577,21 @@
           <button type="button" data-action="copy-report" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
             <span>📋</span><span>העתק דוח כטקסט</span>
           </button>
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-t border-slate-200">
+        <h4 class="font-display text-sm font-bold text-slate-900 mb-1">💾 גיבוי ושחזור נתונים</h4>
+        <p class="text-xs text-slate-600 leading-relaxed mb-3">
+          חשוב במיוחד באייפון: הגרסה שמותקנת למסך הבית שומרת את הנתונים שלה בנפרד מהגרסה שנפתחת מתוך ספארי/כרום הרגיל. אם עברת בין הגרסאות וחסרים נתונים — הורד גיבוי מהגרסה שבה הנתונים קיימים, ושחזר אותו בגרסה השנייה.
+        </p>
+        <div class="space-y-2.5">
+          <button type="button" data-action="export-data" class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+            <span>💾</span><span>הורד גיבוי נתונים (JSON)</span>
+          </button>
+          <button type="button" data-action="import-data" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+            <span>📂</span><span>שחזור מקובץ גיבוי</span>
+          </button>
+          <input type="file" id="import-data-input" accept="application/json" class="hidden" />
         </div>
       </div>
       <div id="share-msg" class="hidden mt-3 text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3"></div>
@@ -2370,7 +2392,53 @@
           } catch (err) {
             showShareMsg('שגיאה בהעתקה — נסה להוריד את הדוח.');
           }
+        } else if (action === 'export-data') {
+          try {
+            const payload = { app: 'keres-tracker', version: 1, exportedAt: new Date().toISOString(), state: state };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'keres_גיבוי_' + todayISO() + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showShareMsg('✅ קובץ הגיבוי ירד בהצלחה! שמור אותו והעבר/שחזר בגרסה השנייה דרך "שחזור מקובץ גיבוי".');
+          } catch (err) {
+            showShareMsg('שגיאה ביצירת קובץ הגיבוי.');
+          }
+        } else if (action === 'import-data') {
+          document.getElementById('import-data-input').click();
         }
+      });
+
+      // Restore a previously exported JSON backup (used to move data between
+      // the regular browser tab and an installed Home Screen app on iOS,
+      // which keep completely separate localStorage by design).
+      document.getElementById('import-data-input').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const incoming = parsed && parsed.state ? parsed.state : parsed;
+            if (!incoming || typeof incoming !== 'object' || !incoming.profiles) {
+              throw new Error('invalid-backup');
+            }
+            if (!confirm('לשחזר את הנתונים מהקובץ הזה? זה ידרוס את כל הנתונים הנוכחיים במכשיר הזה.')) return;
+            Object.keys(state).forEach(function (k) { delete state[k]; });
+            Object.assign(state, incoming);
+            persist();
+            showShareMsg('✅ הנתונים שוחזרו בהצלחה! טוען מחדש...');
+            setTimeout(function () { window.location.reload(); }, 900);
+          } catch (err) {
+            showShareMsg('❌ קובץ הגיבוי לא תקין או פגום.');
+          }
+        };
+        reader.readAsText(file);
       });
 
       // Jump straight to any date (any week/month) via the native date-picker input.
@@ -2411,6 +2479,15 @@
       renderAll();
       setInterval(renderLiveClockAndHero, 1000);
     })();
+  </script>
+  <!-- Register the PWA service worker so "Add to Home Screen" installs correctly
+       (required on iOS 16.4+ for browser notifications to work at all). -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./service-worker.js').catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>
