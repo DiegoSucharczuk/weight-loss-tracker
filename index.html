@@ -588,13 +588,34 @@
           <button type="button" data-action="export-data" class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
             <span>💾</span><span>הורד גיבוי נתונים (JSON)</span>
           </button>
+          <button type="button" data-action="copy-data" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+            <span>📋</span><span>העתק גיבוי כטקסט (מומלץ באייפון)</span>
+          </button>
           <button type="button" data-action="import-data" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
             <span>📂</span><span>שחזור מקובץ גיבוי</span>
+          </button>
+          <button type="button" data-action="paste-data" class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition">
+            <span>📥</span><span>הדבקת גיבוי מטקסט (מומלץ באייפון)</span>
           </button>
           <input type="file" id="import-data-input" accept="application/json" class="hidden" />
         </div>
       </div>
       <div id="share-msg" class="hidden mt-3 text-center text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PASTE-BACKUP MODAL (iOS-friendly, no file hunting) ==================== -->
+  <div id="paste-backup-modal" data-action="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-lg font-bold text-slate-900">📥 הדבקת גיבוי מטקסט</h3>
+        <button type="button" data-action="close-paste-backup" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+        בגרסה שבה הנתונים נמצאים, לחץ "📋 העתק גיבוי כטקסט", ואז חזור לכאן והדבק (לחיצה ארוכה ← הדבק) בתיבה למטה.
+      </p>
+      <textarea id="paste-backup-textarea" dir="ltr" rows="6" class="w-full text-[11px] font-mono border border-slate-300 rounded-xl p-2.5 mb-3" placeholder='{"app":"keres-tracker", ...}'></textarea>
+      <button type="button" data-action="apply-paste-backup" class="w-full py-3 px-4 rounded-2xl btn-accent font-bold text-sm">שחזר מהטקסט שהודבק</button>
     </div>
   </div>
 
@@ -1915,6 +1936,8 @@
         const clone = document.documentElement.cloneNode(true);
         const modal = clone.querySelector('#share-modal');
         if (modal) modal.classList.add('hidden');
+        const pasteModal = clone.querySelector('#paste-backup-modal');
+        if (pasteModal) pasteModal.classList.add('hidden');
         return '<!DOCTYPE html>\n' + clone.outerHTML;
       }
 
@@ -2333,6 +2356,17 @@
           document.getElementById('share-modal').classList.add('hidden');
         } else if (action === 'modal-backdrop' && e.target.id === 'share-modal') {
           document.getElementById('share-modal').classList.add('hidden');
+        } else if (action === 'modal-backdrop' && e.target.id === 'paste-backup-modal') {
+          document.getElementById('paste-backup-modal').classList.add('hidden');
+        } else if (action === 'close-paste-backup') {
+          document.getElementById('paste-backup-modal').classList.add('hidden');
+        } else if (action === 'paste-data') {
+          document.getElementById('paste-backup-textarea').value = '';
+          document.getElementById('paste-backup-modal').classList.remove('hidden');
+        } else if (action === 'apply-paste-backup') {
+          const text = document.getElementById('paste-backup-textarea').value.trim();
+          if (!text) { showShareMsg('❌ לא הודבק שום טקסט.'); return; }
+          applyBackupJson(text);
         } else if (action === 'download-html') {
           try {
             const blob = new Blob([getCleanHtml()], { type: 'text/html;charset=utf-8' });
@@ -2394,8 +2428,7 @@
           }
         } else if (action === 'export-data') {
           try {
-            const payload = { app: 'keres-tracker', version: 1, exportedAt: new Date().toISOString(), state: state };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const blob = new Blob([buildBackupJson()], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -2408,10 +2441,62 @@
           } catch (err) {
             showShareMsg('שגיאה ביצירת קובץ הגיבוי.');
           }
+        } else if (action === 'copy-data') {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = buildBackupJson();
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showShareMsg('✅ הגיבוי הועתק! עבור לגרסה השנייה ולחץ "📥 הדבקת גיבוי מטקסט".');
+          } catch (err) {
+            showShareMsg('שגיאה בהעתקה — נסה "הורד גיבוי נתונים".');
+          }
         } else if (action === 'import-data') {
           document.getElementById('import-data-input').click();
         }
       });
+
+      // Builds the full JSON backup payload (shared by download + clipboard-copy).
+      function buildBackupJson() {
+        const payload = { app: 'keres-tracker', version: 1, exportedAt: new Date().toISOString(), state: state };
+        return JSON.stringify(payload, null, 2);
+      }
+
+      // Parses + merges a backup's JSON text onto the default state shape (safe even
+      // for a partial/older backup), then persists and reloads. Shared by the file-based
+      // and paste-based restore flows.
+      function applyBackupJson(rawText) {
+        try {
+          const parsed = JSON.parse(rawText);
+          const incoming = parsed && parsed.state ? parsed.state : parsed;
+          if (!incoming || typeof incoming !== 'object' || !incoming.profiles) {
+            throw new Error('invalid-backup');
+          }
+          if (!confirm('לשחזר את הנתונים מהגיבוי הזה? זה ידרוס את כל הנתונים הנוכחיים במכשיר הזה.')) return;
+          // Merge onto a fresh default shape (not a raw replace) so a backup from an
+          // older app version missing newer fields can't leave the state half-built.
+          const merged = JSON.parse(JSON.stringify(INITIAL_STATE));
+          Object.assign(merged, incoming);
+          merged.profiles = JSON.parse(JSON.stringify(INITIAL_STATE.profiles));
+          ['me', 'shiri'].forEach(function (pid) {
+            if (incoming.profiles && incoming.profiles[pid]) {
+              Object.assign(merged.profiles[pid], incoming.profiles[pid]);
+            }
+          });
+          Object.keys(state).forEach(function (k) { delete state[k]; });
+          Object.assign(state, merged);
+          persist();
+          showShareMsg('✅ הנתונים שוחזרו בהצלחה! טוען מחדש...');
+          document.getElementById('paste-backup-modal').classList.add('hidden');
+          setTimeout(function () { window.location.reload(); }, 900);
+        } catch (err) {
+          showShareMsg('❌ קובץ/טקסט הגיבוי לא תקין או פגום.');
+        }
+      }
 
       // Restore a previously exported JSON backup (used to move data between
       // the regular browser tab and an installed Home Screen app on iOS,
@@ -2421,33 +2506,7 @@
         e.target.value = '';
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function () {
-          try {
-            const parsed = JSON.parse(reader.result);
-            const incoming = parsed && parsed.state ? parsed.state : parsed;
-            if (!incoming || typeof incoming !== 'object' || !incoming.profiles) {
-              throw new Error('invalid-backup');
-            }
-            if (!confirm('לשחזר את הנתונים מהקובץ הזה? זה ידרוס את כל הנתונים הנוכחיים במכשיר הזה.')) return;
-            // Merge onto a fresh default shape (not a raw replace) so a backup from an
-            // older app version missing newer fields can't leave the state half-built.
-            const merged = JSON.parse(JSON.stringify(INITIAL_STATE));
-            Object.assign(merged, incoming);
-            merged.profiles = JSON.parse(JSON.stringify(INITIAL_STATE.profiles));
-            ['me', 'shiri'].forEach(function (pid) {
-              if (incoming.profiles && incoming.profiles[pid]) {
-                Object.assign(merged.profiles[pid], incoming.profiles[pid]);
-              }
-            });
-            Object.keys(state).forEach(function (k) { delete state[k]; });
-            Object.assign(state, merged);
-            persist();
-            showShareMsg('✅ הנתונים שוחזרו בהצלחה! טוען מחדש...');
-            setTimeout(function () { window.location.reload(); }, 900);
-          } catch (err) {
-            showShareMsg('❌ קובץ הגיבוי לא תקין או פגום.');
-          }
-        };
+        reader.onload = function () { applyBackupJson(reader.result); };
         reader.readAsText(file);
       });
 
