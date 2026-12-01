@@ -3,7 +3,7 @@
 // keep working a little more reliably while the installed app is
 // backgrounded (mainly relevant for iOS Safari installed web apps).
 
-const CACHE_NAME = 'keres-shell-v1';
+const CACHE_NAME = 'keres-shell-v2';
 const APP_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
